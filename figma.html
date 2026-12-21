@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Figma — дизайн и мемы</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #38bdf8;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --warning-color: #f59e0b;
+            --success-color: #10b981;
+            --blender-color: #fb923c;
+            --figma-color: #a78bfa;
+            --font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background-color: var(--bg-color); color: var(--text-main); font-family: var(--font-family); line-height: 1.6; display: flex; flex-direction: column; min-height: 100vh; }
+        header { background-color: rgba(15, 23, 42, 0.9); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border-color); padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+        .logo { font-size: 1.4rem; font-weight: 700; color: var(--figma-color); text-transform: uppercase; letter-spacing: 1px; }
+        nav { display: flex; gap: 8px; flex-wrap: wrap; }
+        .nav-btn, .ext-btn { background: transparent; border: 1px solid transparent; color: var(--text-muted); padding: 0.6rem 1rem; border-radius: 8px; cursor: pointer; font-size: 0.9rem; font-weight: 600; text-decoration: none; transition: all 0.3s ease; display: inline-flex; align-items: center; font-family: inherit; }
+        .nav-btn:hover, .ext-btn:hover { color: var(--text-main); background-color: rgba(255, 255, 255, 0.05); }
+        .nav-btn.active { color: var(--figma-color); border-color: var(--figma-color); background-color: rgba(167, 139, 250, 0.1); }
+        .ext-btn.main-btn { border-color: var(--accent-color); color: var(--accent-color); }
+        .ext-btn.newsite-btn { border-color: var(--success-color); color: var(--success-color); }
+        .ext-btn.buffer-btn { border-color: var(--warning-color); color: var(--warning-color); }
+        .ext-btn.blender-btn { border-color: var(--blender-color); color: var(--blender-color); }
+        main { flex: 1; max-width: 1200px; width: 100%; margin: 2rem auto; padding: 0 1.5rem; }
+        .page-section { display: none; animation: fadeIn 0.4s ease-in-out; }
+        .page-section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        h1 { font-size: 2.2rem; margin-bottom: 1rem; color: var(--figma-color); }
+        h2 { font-size: 1.5rem; margin: 1.5rem 0 1rem; color: var(--text-main); border-bottom: 2px solid var(--border-color); padding-bottom: 0.4rem; }
+        h3 { font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--figma-color); }
+        p { margin-bottom: 1rem; color: var(--text-muted); }
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+        .card { background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; transition: transform 0.2s ease, border-color 0.2s ease; }
+        .card:hover { transform: translateY(-4px); border-color: var(--figma-color); }
+
+        .figma-hero { background: linear-gradient(135deg, rgba(167,139,250,0.18), rgba(56,189,248,0.08)); border: 1px solid var(--figma-color); border-radius: 16px; padding: 2rem; margin-bottom: 2rem; text-align: center; }
+        .figma-hero p { max-width: 640px; margin: 0 auto 1.5rem; }
+        .btn-figma { display: inline-block; background-color: var(--figma-color); color: var(--bg-color); font-weight: 700; font-size: 1.1rem; padding: 1rem 2.2rem; border-radius: 12px; text-decoration: none; transition: all 0.2s ease; box-shadow: 0 10px 25px -8px rgba(167,139,250,0.6); }
+        .btn-figma:hover { background-color: #c4b5fd; transform: translateY(-2px); }
+        .link-line { margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted); word-break: break-all; }
+        .link-line a { color: var(--figma-color); }
+
+        /* Мемы */
+        .meme { border-radius: 12px; overflow: hidden; border: 1px solid var(--border-color); background: var(--card-bg); }
+        .meme-pic { position: relative; height: 260px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 0.8rem; text-align: center; }
+        .meme-pic .emoji { font-size: 5rem; line-height: 1; margin: auto; filter: drop-shadow(0 6px 10px rgba(0,0,0,.4)); }
+        .meme-text { font-family: Impact, 'Arial Black', sans-serif; font-size: 1.2rem; text-transform: uppercase; color: #fff; letter-spacing: 1px; line-height: 1.15; text-shadow: -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000; }
+        .g1 { background: linear-gradient(135deg, #6d28d9, #db2777); }
+        .g2 { background: linear-gradient(135deg, #0ea5e9, #6366f1); }
+        .g3 { background: linear-gradient(135deg, #059669, #0891b2); }
+        .g4 { background: linear-gradient(135deg, #ea580c, #be123c); }
+        .g5 { background: linear-gradient(135deg, #7c3aed, #0ea5e9); }
+        .g6 { background: linear-gradient(135deg, #ca8a04, #dc2626); }
+        .g7 { background: linear-gradient(135deg, #0f766e, #65a30d); }
+        .g8 { background: linear-gradient(135deg, #be185d, #7c3aed); }
+        .meme-cap { padding: 0.7rem 1rem; font-size: 0.85rem; color: var(--text-muted); }
+
+        .gen { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start; }
+        .gen-form { display: flex; flex-direction: column; gap: 0.8rem; }
+        .gen-form label { color: var(--text-muted); font-size: 0.9rem; }
+        .gen-form input, .gen-form select { width: 100%; background: var(--bg-color); border: 1px solid var(--border-color); color: var(--text-main); padding: 0.7rem 0.9rem; border-radius: 8px; font-family: inherit; font-size: 1rem; }
+        .gen-form input:focus, .gen-form select:focus { outline: none; border-color: var(--figma-color); }
+
+        /* Фильтры */
+        .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1.2rem; }
+        .chip { background: transparent; border: 1px solid var(--border-color); color: var(--text-muted); padding: 0.35rem 0.85rem; border-radius: 999px; cursor: pointer; font-size: 0.85rem; font-weight: 600; font-family: inherit; transition: all 0.2s; }
+        .chip:hover { color: var(--text-main); border-color: var(--figma-color); }
+        .chip.active { color: var(--bg-color); background: var(--figma-color); border-color: var(--figma-color); }
+        .counter { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1rem; }
+
+        /* Анекдоты */
+        .joke { background: var(--card-bg); border: 1px solid var(--border-color); border-left: 4px solid var(--figma-color); border-radius: 10px; padding: 1.1rem 1.3rem; margin-bottom: 1rem; }
+        .joke .tag { display: inline-block; font-size: 0.72rem; padding: 0.05rem 0.55rem; border-radius: 999px; border: 1px solid var(--border-color); color: var(--text-muted); margin-bottom: 0.4rem; }
+        .joke .q { color: var(--text-main); margin-bottom: 0.4rem; white-space: pre-line; }
+        .joke .a { color: var(--figma-color); font-weight: 600; display: none; margin: 0.4rem 0; white-space: pre-line; }
+        .joke.open .a { display: block; }
+        .btn { background: transparent; border: 1px solid var(--figma-color); color: var(--figma-color); padding: 0.45rem 0.9rem; border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 600; font-family: inherit; transition: all 0.2s ease; }
+        .btn:hover { background: rgba(167,139,250,0.15); }
+        .btn.solid { background: var(--figma-color); color: var(--bg-color); }
+        .btn.solid:hover { background: #c4b5fd; }
+        .random-joke { text-align: center; padding: 1.5rem; margin-bottom: 1.5rem; }
+        .random-joke .q { font-size: 1.1rem; color: var(--text-main); min-height: 3.5rem; margin-bottom: 0.8rem; white-space: pre-line; }
+
+        /* Видео / музыка: карточки-ссылки */
+        .media { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s ease, border-color 0.2s ease; }
+        .media:hover { transform: translateY(-4px); border-color: var(--figma-color); }
+        .media-thumb { position: relative; display: block; aspect-ratio: 16 / 9; background: #090d16; overflow: hidden; text-decoration: none; }
+        .media-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        .media-thumb .fallback { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 4rem; }
+        .media-thumb .play { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 2.6rem; color: #fff; background: rgba(0,0,0,0.28); transition: background 0.2s; }
+        .media-thumb:hover .play { background: rgba(167,139,250,0.4); }
+        .media-body { padding: 0.9rem 1rem 1rem; display: flex; flex-direction: column; flex: 1; }
+        .media-body h3 { margin-bottom: 0.2rem; }
+        .media-body p { margin-bottom: 0.6rem; font-size: 0.88rem; }
+        .media-actions { margin-top: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+        .media-actions a { text-decoration: none; display: inline-block; }
+        .badge { align-self: flex-start; font-size: 0.72rem; padding: 0.05rem 0.6rem; border-radius: 999px; border: 1px solid var(--figma-color); color: var(--figma-color); margin-bottom: 0.4rem; }
+        .player-wrap { aspect-ratio: 16/9; background:#000; }
+        .player-wrap iframe { width: 100%; height: 100%; border: 0; }
+        .note { background: var(--card-bg); border: 1px solid var(--border-color); border-left: 4px solid var(--warning-color); border-radius: 8px; padding: 0.9rem 1.1rem; margin-bottom: 1.5rem; color: var(--text-muted); font-size: 0.9rem; }
+
+        .meme-pic .meme-text, .meme-pic .emoji { position: relative; z-index: 2; }
+        .meme-pic .bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+        .meme-pic.has-img::after { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to bottom, rgba(0,0,0,.45), rgba(0,0,0,0) 35%, rgba(0,0,0,0) 65%, rgba(0,0,0,.5)); }
+        .meme-pic.has-img .emoji { display: none; }
+        .img-actions { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 1rem 0.9rem; align-items: center; }
+        .img-actions a, .img-actions .up, .img-actions .x { font-size: 0.78rem; font-weight: 600; font-family: inherit; text-decoration: none; color: var(--figma-color); border: 1px solid var(--border-color); background: transparent; padding: 0.25rem 0.6rem; border-radius: 8px; cursor: pointer; transition: all 0.2s; }
+        .img-actions a:hover, .img-actions .up:hover, .img-actions .x:hover { border-color: var(--figma-color); background: rgba(167,139,250,0.12); }
+        .img-actions .x { margin-left: auto; color: var(--text-muted); }
+        footer { background-color: #090d16; border-top: 1px solid var(--border-color); padding: 1.5rem; text-align: center; color: var(--text-muted); font-size: 0.9rem; margin-top: auto; }
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 1rem; }
+            nav { justify-content: center; }
+            .gen { grid-template-columns: 1fr; }
+        }
+            .ext-btn.home-btn { border-color: #f472b6; color: #f472b6; }
+        .ext-btn.home-btn:hover { background-color: rgba(244, 114, 182, 0.15); }
+        .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+        .projects .figma-hero { margin-bottom: 0; }
+</style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Figma</div>
+        <nav>
+            <button class="nav-btn active" onclick="switchTab('main', this)">Figma</button>
+            <button class="nav-btn" onclick="switchTab('memes', this)">Мемы</button>
+            <button class="nav-btn" onclick="switchTab('jokes', this)">Анекдоты</button>
+            <button class="nav-btn" onclick="switchTab('anime', this)">Аниме</button>
+            <button class="nav-btn" onclick="switchTab('videos', this)">Мем-видео</button>
+            <button class="nav-btn" onclick="switchTab('music', this)">Мем-музыка</button>
+            <a href="index.html" class="ext-btn home-btn">🏠 Главная</a>
+            <a href="buffer.html" class="ext-btn buffer-btn">🗂 Разделы</a>
+            <a href="оладушки.кз.html" class="ext-btn main-btn">🥞 оладушки.кз</a>
+            <a href="answers.html" class="ext-btn newsite-btn">Answers</a>
+            <a href="blender.html" class="ext-btn blender-btn">🎨 Бльеньдьерь</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ===== FIGMA ===== -->
+        <section id="main" class="page-section active">
+            <h1>Figma</h1>
+            <p>Figma — онлайн-редактор для интерфейсов и прототипов: работает в браузере, позволяет рисовать макеты и редактировать их командой одновременно. Здесь лежат мои проекты, а ниже, для настроения, мемы, анекдоты, аниме-приколы, видео и музыка.</p>
+
+            <div class="projects">
+                <div class="figma-hero">
+                    <h2 style="border:none; margin-top:0;">Проект «Бомждежда»</h2>
+                    <p>Мой первый проект в Figma. Кнопка откроет его в новом окне, этот сайт останется открытым.</p>
+                    <a class="btn-figma" href="https://knee-wrap-08520813.figma.site/" target="_blank" rel="noopener noreferrer">Бомждежда</a>
+                    <div class="link-line">Ссылка: <a href="https://knee-wrap-08520813.figma.site/" target="_blank" rel="noopener noreferrer">https://knee-wrap-08520813.figma.site/</a></div>
+                </div>
+                <div class="figma-hero">
+                    <h2 style="border:none; margin-top:0;">Проект «КиНо гыыы»</h2>
+                    <p>Сайт кинотеатра: можно посмотреть, какие фильмы идут, купить билеты и так далее. Откроется страница файла в Figma Community.</p>
+                    <a class="btn-figma" href="https://www.figma.com/community/file/1716598195361709549" target="_blank" rel="noopener noreferrer">КиНо гыыы</a>
+                    <div class="link-line">Ссылка: <a href="https://www.figma.com/community/file/1716598195361709549" target="_blank" rel="noopener noreferrer">https://www.figma.com/community/file/1716598195361709549</a></div>
+                </div>
+            </div>
+
+            <h2>Что внутри страницы</h2>
+            <div class="card-grid">
+                <div class="card"><h3>😂 Мемы</h3><p>Много карточек-мемов и генератор своих.</p></div>
+                <div class="card"><h3>🤡 Анекдоты</h3><p>Про всех: работа, школа, еда, животные, IT и не только. Есть фильтры и кнопка «Случайный».</p></div>
+                <div class="card"><h3>⚔️ Аниме</h3><p>Fate, Fairy Tail, Black Clover, Naruto, One Piece, JoJo и ещё 20 аниме: мемы с картинками и шутки.</p></div>
+                <div class="card"><h3>🎬 Мем-видео</h3><p>Классика интернета, кот Максвелл, пират с магнитофоном и аниме-видео.</p></div>
+                <div class="card"><h3>🎵 Мем-музыка</h3><p>Песни, которые давно стали мемами. Каждая открывается на YouTube.</p></div>
+            </div>
+        </section>
+
+        <!-- ===== МЕМЫ ===== -->
+        <section id="memes" class="page-section">
+            <h1>Мемы</h1>
+            <div class="card-grid" id="meme-grid"></div>
+
+            <h2>Сделай свой мем</h2>
+            <div class="gen">
+                <div class="gen-form">
+                    <div><label for="g-top">Верхний текст</label><input id="g-top" value="Когда открыл Figma"></div>
+                    <div><label for="g-bot">Нижний текст</label><input id="g-bot" value="А там 47 курсоров коллег"></div>
+                    <div><label for="g-emoji">Картинка (эмодзи)</label>
+                        <select id="g-emoji">
+                            <option>😱</option><option>🤔</option><option>😎</option><option>🔥</option><option>💀</option><option>🐸</option><option>🫠</option><option>🤡</option><option>🐱</option><option>🏴‍☠️</option><option>🚽</option><option>⚔️</option>
+                        </select>
+                    </div>
+                    <div><label for="g-bg">Фон</label>
+                        <select id="g-bg">
+                            <option value="g1">Фиолетово-розовый</option>
+                            <option value="g2">Сине-индиго</option>
+                            <option value="g3">Зелёно-бирюзовый</option>
+                            <option value="g4">Оранжево-красный</option>
+                            <option value="g6">Жёлто-красный</option>
+                            <option value="g8">Малиново-фиолетовый</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="meme"><div class="meme-pic g1" id="gen-pic"><div class="meme-text" id="gen-top"></div><div class="emoji" id="gen-emoji">😱</div><div class="meme-text" id="gen-bot"></div></div><div class="meme-cap">Предпросмотр обновляется сразу, как печатаешь.</div></div>
+            </div>
+        </section>
+
+        <!-- ===== АНЕКДОТЫ ===== -->
+        <section id="jokes" class="page-section">
+            <h1>Анекдоты и шутки</h1>
+
+            <div class="card random-joke">
+                <h3>🎲 Случайная шутка</h3>
+                <div class="q" id="rj-q">Нажми кнопку ниже. Берётся из выбранной категории.</div>
+                <button class="btn solid" id="rj-btn">Рассмешить меня</button>
+            </div>
+
+            <div class="chips" id="joke-chips"></div>
+            <div class="counter" id="joke-count"></div>
+            <div id="jokes-list"></div>
+        </section>
+
+        <!-- ===== АНИМЕ ===== -->
+        <section id="anime" class="page-section">
+            <h1>Аниме-мемы и приколы</h1>
+            <p>Fate, Fairy Tail, Black Clover, Naruto, One Piece, Dragon Ball, JoJo, Jujutsu Kaisen и ещё много других. Тексты шуток мои.</p>
+            <div class="note">📷 Картинки: на каждой карточке нажми «🔎 Картинки» или «🎨 Фан-арт» (откроется поиск), сохрани понравившуюся картинку и нажми «📥 Загрузить» на нужной карточке. Она запомнится в этом браузере. Можно также положить файл в папку <b>img</b> рядом с сайтом под именем <b>img/ключ.jpg</b> (ключ показывается при наведении на «Загрузить»).</div>
+            <div class="chips" id="anime-meme-chips"></div>
+            <div class="counter" id="anime-meme-count"></div>
+            <div class="card-grid" id="anime-meme-grid"></div>
+
+            <h2>Аниме-шутки</h2>
+            <div class="chips" id="anime-chips"></div>
+            <div class="counter" id="anime-count"></div>
+            <div id="anime-jokes"></div>
+
+            <h2>Аниме-видео и музыка</h2>
+            <div class="note">Кнопки ниже ведут на поиск YouTube по теме: так надёжнее, чем одна жёстко прописанная ссылка, и всегда видно свежие ролики.</div>
+            <div class="card-grid" id="anime-media"></div>
+        </section>
+
+        <!-- ===== ВИДЕО ===== -->
+        <section id="videos" class="page-section">
+            <h1>Мем-видео</h1>
+            <div class="note" id="video-note">Ошибка 153 в плеере появляется, когда страница открыта как файл с компьютера (YouTube не пускает встроенный плеер). Поэтому по умолчанию видео открывается на YouTube в новой вкладке. Если сайт выложен в интернет, рядом появится кнопка «Плеер здесь».</div>
+            <div class="chips" id="video-chips"></div>
+            <div class="counter" id="video-count"></div>
+            <div class="card-grid" id="video-grid"></div>
+        </section>
+
+        <!-- ===== МУЗЫКА ===== -->
+        <section id="music" class="page-section">
+            <h1>Мем-музыка</h1>
+            <div class="chips" id="music-chips"></div>
+            <div class="counter" id="music-count"></div>
+            <div class="card-grid" id="music-grid"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; Дизайн — это когда выровнено. Мем — это когда не выровнено, но смешно.</p>
+        <p style="margin-top:0.6rem; font-size:0.85rem;">
+            <a href="https://www.youtube.com/results?search_query=Pillar+Men+theme+JoJo" target="_blank" rel="noopener noreferrer" style="color:#a78bfa;">🗿 Пиллармены</a> ·
+            <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noopener noreferrer" style="color:#a78bfa;">🎤 Рикролл</a> ·
+            <a href="https://youtu.be/2l0RMGid6vo" target="_blank" rel="noopener noreferrer" style="color:#a78bfa;">NANO MACHINE, SON!!!!</a>
+        </p>
+    </footer>
+
+    <script>
+        /* ---------- вкладки ---------- */
+        function switchTab(tabId, el) {
+            document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            if (el) el.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* ---------- карточки-мемы ---------- */
+        function memeCard(m) {
+            const d = document.createElement('div');
+            d.className = 'meme';
+            d.innerHTML = '<div class="meme-pic"><div class="meme-text t1"></div><div class="emoji"></div><div class="meme-text t2"></div></div><div class="meme-cap"></div>';
+            d.querySelector('.meme-pic').classList.add(m.g);
+            d.querySelector('.t1').textContent = m.t1;
+            d.querySelector('.emoji').textContent = m.e;
+            d.querySelector('.t2').textContent = m.t2;
+            d.querySelector('.meme-cap').textContent = m.cap;
+            return d;
+        }
+        const memes = [
+            { g:'g1', e:'🌈', t1:'Заказчик: «Сделайте поярче»', t2:'Дизайнер: 127-й оттенок серого', cap:'Классика жанра.' },
+            { g:'g2', e:'📁', t1:'Три часа ночи, Figma', t2:'final_v2_РЕАЛЬНО_final_new', cap:'Именование файлов — это искусство.' },
+            { g:'g3', e:'🤯', t1:'Auto Layout сломался', t2:'«Я же всё сделал правильно!»', cap:'Нет, не правильно. Нажми Ctrl+Z.' },
+            { g:'g4', e:'🔲', t1:'Разработчик: «Невозможно сверстать»', t2:'Дизайнер: «Это же просто скругление»', cap:'Вечная битва.' },
+            { g:'g5', e:'⌨️', t1:'Лучший друг дизайнера', t2:'Ctrl + Z', cap:'Спасал и будет спасать.' },
+            { g:'g6', e:'⏰', t1:'Пиксель-перфект', t2:'Дедлайн через 5 минут', cap:'Выбирай: идеал или сдать вовремя.' },
+            { g:'g7', e:'🐱', t1:'Кот Максвелл крутится', t2:'А ты всё ещё не закончил задание', cap:'Динь-динь-динь, дедлайн приближается.' },
+            { g:'g8', e:'🏴‍☠️', t1:'Пират включил магнитофон', t2:'Теперь вся команда слушает это', cap:'Демократия на корабле не работает.' },
+            { g:'g2', e:'🛌', t1:'Я в 22:00: «Лягу пораньше»', t2:'Я в 03:00: смотрю про осьминогов', cap:'Расписание сна: миф.' },
+            { g:'g4', e:'🍕', t1:'Диета с понедельника', t2:'Сегодня вторник', cap:'Значит, с понедельника.' },
+            { g:'g3', e:'📱', t1:'Заряд 1%', t2:'Зарядка осталась дома', cap:'Классика современного человека.' },
+            { g:'g1', e:'☕', t1:'Первый кофе: «Я проснулся»', t2:'Третий кофе: «Я вижу звуки»', cap:'Продуктивность в разных режимах.' },
+            { g:'g6', e:'📚', t1:'Учу весь семестр за ночь до экзамена', t2:'Получаю 3 и счастлив', cap:'Зачёт есть, смысл в чём-то другом.' },
+            { g:'g5', e:'🚌', t1:'Автобус уехал прямо перед носом', t2:'Следующий через 40 минут', cap:'Закон подлости работает.' },
+            { g:'g7', e:'🔌', t1:'Wi-Fi: «Подключено»', t2:'Интернет: «Нет доступа»', cap:'Обидно.' },
+            { g:'g8', e:'🐸', t1:'Утром: «Сегодня я продуктивный»', t2:'Вечером: «Завтра точно»', cap:'Завтра — любимый день прокрастинатора.' },
+            { g:'g2', e:'🧊', t1:'Холодильник открыл в 3 ночи', t2:'Достал воздух и надежду', cap:'Знакомо каждому.' },
+            { g:'g4', e:'🖱️', t1:'Мышка не работает', t2:'Вытащил-вставил, и стало лучше', cap:'Ремонт по IT-поддержке.' }
+        ];
+        memes.forEach(m => document.getElementById('meme-grid').appendChild(memeCard(m)));
+
+        /* ---------- картинки для аниме-карточек ---------- */
+        // Способ 1: нажми «Загрузить» на карточке и выбери картинку с компьютера (запомнится в этом браузере).
+        // Способ 2: положи файл в папку img рядом с сайтом: img/<ключ>.jpg (или png, webp, gif). Ключ виден при наведении на «Загрузить».
+        // Способ 3: впиши прямую ссылку на картинку сюда, например: { 'lancer': 'https://.../pic.jpg' }
+        const IMAGE_URLS = {};
+        const IMG_EXT = ['jpg', 'png', 'webp', 'jpeg', 'gif'];
+        function storeGet(k) { try { return localStorage.getItem('animeimg:' + k); } catch (e) { return null; } }
+        function storeSet(k, v) { try { localStorage.setItem('animeimg:' + k, v); return true; } catch (e) { return false; } }
+        function storeDel(k) { try { localStorage.removeItem('animeimg:' + k); } catch (e) {} }
+        function fileToSmallDataUrl(file, cb) {
+            const r = new FileReader();
+            r.onload = () => {
+                const im = new Image();
+                im.onload = () => {
+                    const sc = Math.min(1, 900 / Math.max(im.width, im.height));
+                    const c = document.createElement('canvas');
+                    c.width = Math.round(im.width * sc); c.height = Math.round(im.height * sc);
+                    c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+                    cb(c.toDataURL('image/jpeg', 0.82));
+                };
+                im.onerror = () => cb(null);
+                im.src = r.result;
+            };
+            r.onerror = () => cb(null);
+            r.readAsDataURL(file);
+        }
+        function attachImage(pic, key) {
+            const old = pic.querySelector('.bg-img');
+            if (old) old.remove();
+            pic.classList.remove('has-img');
+            const show = (src, onFail) => {
+                const im = new Image();
+                im.className = 'bg-img'; im.alt = '';
+                im.onload = () => { pic.prepend(im); pic.classList.add('has-img'); };
+                im.onerror = onFail;
+                im.src = src;
+            };
+            const tryExt = i => { if (i < IMG_EXT.length) show('img/' + key + '.' + IMG_EXT[i], () => tryExt(i + 1)); };
+            const saved = storeGet(key);
+            if (saved) show(saved, () => tryExt(0));
+            else if (IMAGE_URLS[key]) show(IMAGE_URLS[key], () => tryExt(0));
+            else tryExt(0);
+        }
+        function animeCard(m) {
+            const d = memeCard(m);
+            const pic = d.querySelector('.meme-pic');
+            const cap = d.querySelector('.meme-cap');
+            cap.textContent = m.c + ' · ' + m.cap;
+            const bar = document.createElement('div');
+            bar.className = 'img-actions';
+            const q = encodeURIComponent(m.s);
+            const a1 = document.createElement('a');
+            a1.href = 'https://www.google.com/search?tbm=isch&q=' + q; a1.target = '_blank'; a1.rel = 'noopener noreferrer';
+            a1.textContent = '🔎 Картинки';
+            const a2 = document.createElement('a');
+            a2.href = 'https://www.google.com/search?tbm=isch&q=' + q + '+fan+art'; a2.target = '_blank'; a2.rel = 'noopener noreferrer';
+            a2.textContent = '🎨 Фан-арт';
+            const up = document.createElement('label');
+            up.className = 'up';
+            up.textContent = '📥 Загрузить';
+            up.title = 'Или положи файл img/' + m.k + '.jpg рядом с сайтом';
+            const inp = document.createElement('input');
+            inp.type = 'file'; inp.accept = 'image/*'; inp.hidden = true;
+            inp.addEventListener('change', () => {
+                const f = inp.files && inp.files[0];
+                if (!f) return;
+                fileToSmallDataUrl(f, url => {
+                    if (!url) { alert('Не получилось прочитать картинку.'); return; }
+                    storeSet(m.k, url);
+                    const im = new Image();
+                    im.className = 'bg-img'; im.alt = '';
+                    im.onload = () => {
+                        const o = pic.querySelector('.bg-img'); if (o) o.remove();
+                        pic.prepend(im); pic.classList.add('has-img');
+                    };
+                    im.src = url;
+                });
+                inp.value = '';
+            });
+            up.appendChild(inp);
+            const del = document.createElement('button');
+            del.className = 'x'; del.textContent = '✖'; del.title = 'Убрать загруженную картинку';
+            del.addEventListener('click', () => { storeDel(m.k); attachImage(pic, m.k); });
+            bar.append(a1, a2, up, del);
+            d.appendChild(bar);
+            attachImage(pic, m.k);
+            return d;
+        }
+        const animeMemes = [
+            // Fate
+            { k:'lancer', c:'Fate', s:'Fate stay night Lancer Cu Chulainn', g:'g4', e:'⚔️', t1:'Lancer: «Сегодня я точно выживу»', t2:'Сценарий: «Нет»', cap:'Lancer ga shinda! Традиция фандома.' },
+            { k:'saber-food', c:'Fate', s:'Fate Saber eating', g:'g6', e:'🍚', t1:'Сэйбер после битвы', t2:'«Что у нас на ужин?»', cap:'Аппетит Сэйбер давно стал легендой.' },
+            { k:'gilgamesh', c:'Fate', s:'Fate Gilgamesh', g:'g6', e:'👑', t1:'Гильгамеш: «Я лучший!»', t2:'Все остальные: «Мы это уже слышали»', cap:'Уверенность в себе: 100 из 100.' },
+            { k:'fgo-gacha', c:'Fate', s:'Fate Grand Order gacha', g:'g8', e:'🎰', t1:'Потратил весь запас на ролл', t2:'Выпал ещё один одинаковый слуга', cap:'Знакомая боль игроков FGO.' },
+            { k:'saber-many', c:'Fate', s:'Fate Saber class many', g:'g2', e:'🗡️', t1:'В Fate нужен ещё один Сэйбер?', t2:'Конечно. Их ещё мало', cap:'Сэйберов в франшизе больше, чем мечей в оружейной.' },
+            // Fairy Tail
+            { k:'natsu-damage', c:'Fairy Tail', s:'Fairy Tail Natsu', g:'g6', e:'🔥', t1:'Нацу: «Давайте без разрушений»', t2:'Здание: «Я уже всё понял»', cap:'Что-то снова сгорело.' },
+            { k:'juvia', c:'Fairy Tail', s:'Fairy Tail Juvia Gray-sama', g:'g2', e:'💧', t1:'Джувия: «Грей-сама!»', t2:'Грей: «Я просто мимо проходил»', cap:'Любовь по-фейритейловски.' },
+            { k:'elfman', c:'Fairy Tail', s:'Fairy Tail Elfman man', g:'g4', e:'💪', t1:'Эльфман: «Это по-мужски!»', t2:'Кто-то: «Это просто ступенька»', cap:'Для Эльфмана «мужской» — любой повод.' },
+            { k:'plue', c:'Fairy Tail', s:'Fairy Tail Plue', g:'g3', e:'⛄', t1:'Люси: «Плю, помоги!»', t2:'Плю: «Пун»', cap:'Лучший помощник с самым коротким словарём.' },
+            { k:'makarov', c:'Fairy Tail', s:'Fairy Tail Makarov master', g:'g7', e:'📜', t1:'Мастер: «Не разрушайте гильдию»', t2:'Гильдия: «Она и так без крыши»', cap:'Крыша в Fairy Tail — расходный материал.' },
+            { k:'erza-armor', c:'Fairy Tail', s:'Fairy Tail Erza armor', g:'g1', e:'🛡️', t1:'У Эрзы доспех на любой случай', t2:'Кроме «тихо пройти мимо»', cap:'Requip: шкаф без дверей.' },
+            // Black Clover
+            { k:'asta', c:'Black Clover', s:'Black Clover Asta', g:'g4', e:'📢', t1:'Аста: «Я стану Императором магии!»', t2:'Магии нет, зато крика в избытке', cap:'Силой воли компенсируем отсутствие магии.' },
+            { k:'noelle', c:'Black Clover', s:'Black Clover Noelle', g:'g8', e:'💦', t1:'Ноэль хочет сказать что-то красивое', t2:'Выходит: «Н-не подумай ничего такого!»', cap:'Классика смущения.' },
+            { k:'luck', c:'Black Clover', s:'Black Clover Luck Voltia', g:'g3', e:'⚡', t1:'Лак: «Давайте драться!»', t2:'Все: «Мы ещё не завтракали»', cap:'Любовь к бою не знает режима дня.' },
+            { k:'yami', c:'Black Clover', s:'Black Clover Yami Sukehiro', g:'g8', e:'🚽', t1:'Ями Сукэхиро: «Я нашёл идеальное место»', t2:'Никто не спрашивал, но это туалет', cap:'Фанатская шутка про любовь капитана к туалетам.' },
+            { k:'charmy', c:'Black Clover', s:'Black Clover Charmy', g:'g6', e:'🍰', t1:'Чарми: «Это моя еда»', t2:'Чарми: «И ваша тоже»', cap:'Чарми и еда — отдельная вселенная.' },
+            // Naruto
+            { k:'naruto-hokage', c:'Naruto', s:'Naruto Uzumaki Hokage', g:'g4', e:'🍥', t1:'Наруто: «Я стану Хокаге!»', t2:'Зритель на 200-й серии: «Мы в курсе»', cap:'Мечта, которую не забудешь.' },
+            { k:'kakashi-late', c:'Naruto', s:'Naruto Kakashi late', g:'g2', e:'⏰', t1:'Какаси опоздал на 3 часа', t2:'«Заблудился на жизненном пути»', cap:'Лучшая отмазка в истории аниме.' },
+            // One Piece
+            { k:'zoro-lost', c:'One Piece', s:'One Piece Zoro lost', g:'g7', e:'🧭', t1:'Луффи: «Идём на корабль!»', t2:'Зоро: «Где мы?»', cap:'Чувство направления у Зоро — отрицательное.' },
+            { k:'sanji', c:'One Piece', s:'One Piece Sanji nosebleed', g:'g8', e:'🌹', t1:'Санджи увидел красивую девушку', t2:'Дальше он не помнит', cap:'Любовь побеждает всё, включая гравитацию.' },
+            // Dragon Ball
+            { k:'goku-charge', c:'Dragon Ball', s:'Dragon Ball Goku power up', g:'g6', e:'💥', t1:'Гоку: «Сейчас буду серьёзным»', t2:'Следующие 5 серий: заряжается', cap:'Лучшее время для чая.' },
+            // Attack on Titan
+            { k:'levi-clean', c:'Атака титанов', s:'Attack on Titan Levi cleaning', g:'g3', e:'🧹', t1:'Леви увидел грязь в штабе', t2:'Титаны подождут', cap:'Чистота важнее всего.' },
+            // JJK
+            { k:'gojo', c:'Магическая битва', s:'Jujutsu Kaisen Gojo', g:'g5', e:'🕶️', t1:'Годзё снимает повязку', t2:'Весь мир: «Тихо. Сейчас будет шоу»', cap:'Самый уверенный человек в сериале.' },
+            // Demon Slayer
+            { k:'nezuko', c:'Клинок, рассекающий демонов', s:'Demon Slayer Nezuko bamboo', g:'g1', e:'🎋', t1:'Нэдзуко с бамбуковой палочкой во рту', t2:'Танджиро: «Это такая мода»', cap:'Модный тренд среди демонов.' },
+            // MHA
+            { k:'deku', c:'Моя геройская академия', s:'My Hero Academia Deku broken arm', g:'g3', e:'🦴', t1:'Деку сломал руку', t2:'«Зато спас всех»', cap:'Больно, но результативно.' },
+            // Death Note
+            { k:'light-chips', c:'Тетрадь смерти', s:'Death Note Light chips', g:'g4', e:'🥔', t1:'Лайт взял чипсы', t2:'Вселенная: «Ну всё, начинается»', cap:'Лучшая сцена с закуской в истории.' },
+            // Bleach
+            { k:'ichigo', c:'Блич', s:'Bleach Ichigo', g:'g6', e:'🗡️', t1:'Ичиго: «Я хотел быть обычным студентом»', t2:'Реальность: «Ты теперь шинигами»', cap:'Планы на жизнь поменялись.' },
+            // JoJo
+            { k:'jojo-pose', c:'JoJo', s:'JoJo bizarre adventure pose', g:'g8', e:'🕺', t1:'JoJo-поза', t2:'Её никто не может повторить без боли в спине', cap:'Стиль важнее здоровья.' },
+            // OPM
+            { k:'saitama', c:'Ванпанчмен', s:'One Punch Man Saitama sale', g:'g6', e:'🛒', t1:'Сайтама: «Сегодня скидки на мясо»', t2:'Злодей: «Подожди, мы сражаемся»', cap:'Приоритеты героя.' },
+            // KonoSuba
+            { k:'megumin', c:'Коносуба', s:'KonoSuba Megumin explosion', g:'g4', e:'💥', t1:'Мегумин: «ЭКСПЛОЖН!»', t2:'Это единственное заклинание, и она им довольна', cap:'Один любимый приём — это тоже стратегия.' },
+            // Chainsaw Man
+            { k:'denji', c:'Человек-бензопила', s:'Chainsaw Man Denji bread jam', g:'g6', e:'🍞', t1:'Дэндзи: «Хочу хлеб с вареньем»', t2:'Мечты у него скромные', cap:'Не всякому герою нужна империя.' },
+            // Spy x Family
+            { k:'anya', c:'Семья шпиона', s:'Spy x Family Anya', g:'g1', e:'🥜', t1:'Аня: «Вакувакуу!»', t2:'Лойд: «Это моя дочь»', cap:'Семья, где все скрывают секреты.' },
+            // Frieren
+            { k:'frieren-time', c:'Фрирен', s:'Frieren time', g:'g5', e:'🪄', t1:'Фрирен: «Я выйду через 5 минут»', t2:'Прошло 50 лет', cap:'Время у эльфов течёт иначе.' },
+            // Gintama
+            { k:'gintoki', c:'Гинтама', s:'Gintama Gintoki sweets', g:'g8', e:'🍬', t1:'Гинтоки: «Сладкое — это жизнь»', t2:'Врач: «Мы предупреждали»', cap:'Диета ему неизвестна.' },
+            // Pokemon
+            { k:'pikachu', c:'Покемон', s:'Pokemon Pikachu Ash', g:'g6', e:'⚡', t1:'Пикачу: «Пика!»', t2:'Эш: «Я понял, что он хочет»', cap:'Идеальный диалог без слов.' },
+            // Evangelion
+            { k:'shinji', c:'Евангелион', s:'Evangelion Shinji', g:'g5', e:'🤖', t1:'Синдзи: «Я не хочу садиться в Еву»', t2:'Гэндо: «Садись»', cap:'Классический конфликт отца и сына.' },
+            // Haikyuu
+            { k:'hinata', c:'Волейбол!!', s:'Haikyuu Hinata jump', g:'g4', e:'🏐', t1:'Хината прыгает за мячом', t2:'Гравитация: «Я просто стою рядом»', cap:'Прыжок мечты.' },
+            // Steins;Gate
+            { k:'okabe', c:'Врата Штейна', s:'Steins Gate Okabe', g:'g2', e:'📱', t1:'Окарин: «Эль Пси Конгру»', t2:'Телефон: «Есть звонок из будущего»', cap:'Учёный-безумец на связи.' }
+        ];
+        const animeMemeGrid = document.getElementById('anime-meme-grid');
+        function renderAnimeMemes(list) {
+            animeMemeGrid.innerHTML = '';
+            list.forEach(m => animeMemeGrid.appendChild(animeCard(m)));
+            document.getElementById('anime-meme-count').textContent = 'Карточек: ' + list.length + ' из ' + animeMemes.length;
+        }
+        makeChips(document.getElementById('anime-meme-chips'), animeMemes, m => m.c, c =>
+            renderAnimeMemes(c === 'Все' ? animeMemes : animeMemes.filter(m => m.c === c)));
+        renderAnimeMemes(animeMemes);
+
+        /* ---------- генератор мемов ---------- */
+        const gTop = document.getElementById('g-top'), gBot = document.getElementById('g-bot');
+        const gEmoji = document.getElementById('g-emoji'), gBg = document.getElementById('g-bg');
+        function updateMeme() {
+            document.getElementById('gen-top').textContent = gTop.value;
+            document.getElementById('gen-bot').textContent = gBot.value;
+            document.getElementById('gen-emoji').textContent = gEmoji.value;
+            document.getElementById('gen-pic').className = 'meme-pic ' + gBg.value;
+        }
+        [gTop, gBot, gEmoji, gBg].forEach(e => e.addEventListener('input', updateMeme));
+        updateMeme();
+
+        /* ---------- общая отрисовка фильтров ---------- */
+        function makeChips(box, items, getCat, onPick) {
+            const cats = ['Все'].concat([...new Set(items.map(getCat))]);
+            box.innerHTML = '';
+            cats.forEach((c, i) => {
+                const b = document.createElement('button');
+                b.className = 'chip' + (i === 0 ? ' active' : '');
+                b.textContent = c;
+                b.addEventListener('click', () => {
+                    box.querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
+                    b.classList.add('active');
+                    onPick(c);
+                });
+                box.appendChild(b);
+            });
+        }
+
+        /* ---------- анекдоты ---------- */
+        const jokes = [
+            // Жизнь
+            { c:'Жизнь', q:'— Дорогой, ты меня любишь?\n— Конечно.\n— А за что?', a:'— За то, что ты не задаёшь вопросов, на которые я не знаю ответа. Ой.' },
+            { c:'Жизнь', q:'Жена мужу: «Купи хлеб, а если будут яйца, возьми десяток».', a:'Муж пришёл с десятью буханками: «Яйца были».' },
+            { c:'Жизнь', q:'— Алло, это скорая? Мой муж проглотил будильник!\n— Что-то серьёзное?', a:'— Нет, просто теперь он не может нормально спать: у него тикает в животе.' },
+            { c:'Жизнь', q:'Сын спрашивает отца: «Пап, а что такое политика?»', a:'— Представь: я — капитал, мама — правительство, ты — народ, а наша кошка — будущее. Ночью просыпаешься: народ спит, правительство спит, капитал в карманах, а будущее — в туалете.' },
+            { c:'Жизнь', q:'Будильник прозвенел в 6:00. Я ответил ему вежливо:', a:'«Спасибо, что напомнил. Увидимся в 6:10, 6:20 и так до 7:30».' },
+            { c:'Жизнь', q:'Ничто так не бодрит с утра, как мысль: «Блин, я забыл выключить утюг».', a:'Особенно если утюга у тебя нет.' },
+            { c:'Жизнь', q:'Пришёл мужчина в магазин за шапкой.\n— Какой размер?\n— Не знаю.\n— Примерьте.\nОн померил три.', a:'— Всё сидят. Давайте самую дорогую, чтобы дома не ругали.' },
+            // Работа
+            { c:'Работа', q:'Начальник: «У нас в коллективе нет места лентяям!»', a:'Сотрудник: «Тогда я пойду домой, раз места нет».' },
+            { c:'Работа', q:'Собеседование:\n— Ваши недостатки?\n— Я слишком честный.\n— Это не недостаток.', a:'— Мне плевать, что вы думаете.' },
+            { c:'Работа', q:'— Вы умеете работать в команде?\n— Да, но лучше, когда команда работает без меня.', a:'' },
+            { c:'Работа', q:'Совещание могло быть письмом. Письмо могло быть тишиной.', a:'Тишина могла быть отпуском.' },
+            { c:'Работа', q:'Работа — это место, где я думаю про отпуск.\nОтпуск — это место, где я думаю про работу.', a:'Значит, я нигде не отдыхаю.' },
+            { c:'Работа', q:'— Что вы делаете, чтобы не заснуть на работе?\n— Прихожу на работу уже выспавшимся.', a:'— Это не ответ.\n— Это моя мечта.' },
+            // IT
+            { c:'IT', q:'Программист ложится спать. Жена просит: «Закрой окно, холодно».', a:'Он: «Холодно? Закрой окно — это решает проблему? Нет — значит, давай перезагрузим комнату».' },
+            { c:'IT', q:'Почему программисты путают Хэллоуин и Рождество?', a:'Потому что Oct 31 = Dec 25.' },
+            { c:'IT', q:'— Алло, у меня не работает компьютер!\n— Вы его включили?\n— Да.\n— А в розетку воткнули?', a:'— А как я его включил?!' },
+            { c:'IT', q:'Баг — это фича, о которой никто не договорился.', a:'' },
+            { c:'IT', q:'Работает — не трогай.\nНе работает — тоже не трогай, пока не запишешь, что именно сломал.', a:'' },
+            { c:'IT', q:'Ctrl+C, Ctrl+V — самая надёжная связка в истории разработки.', a:'Станет бесполезной, когда понадобится понять, что именно скопировал.' },
+            { c:'IT', q:'Тестировщик заходит в бар. Заказывает 1 пиво, 0 пива, -1 пиво, 99999999 пив, ящерицу, qwertyuiop.', a:'Первый настоящий клиент заходит и спрашивает, где туалет. Бар взрывается.' },
+            // Школа
+            { c:'Школа', q:'Учитель: «Вовочка, назови пять животных, живущих в Африке».\nВовочка: «Лев, лев и три льва».', a:'Учитель: «Почему три?»\n— «Потому что я боюсь их».' },
+            { c:'Школа', q:'Учитель: «Почему у тебя в тетради только половина домашнего задания?»', a:'Ученик: «Вторую половину съела собака. Но она оказалась на диете».' },
+            { c:'Школа', q:'— Вовочка, сколько будет 2+2?\n— Четыре.\n— А 2×2?', a:'— Тоже четыре. Не усложняйте!' },
+            { c:'Школа', q:'Учитель географии: «Дети, где находится Африка?»\nВовочка: «Там же, где и вчера».', a:'' },
+            { c:'Школа', q:'Студент на экзамене:\n— Я всё помню, но не могу вспомнить.', a:'Преподаватель: «Это называется вечный экзамен».' },
+            // Еда
+            { c:'Еда', q:'— Официант, в моём супе муха!\n— Это не муха, это добавка к супу.', a:'— Тогда принесите счёт за мясо.' },
+            { c:'Еда', q:'Мужик заказал пиццу. Ему привезли с ананасами.\nОн в ярости звонит:', a:'«Вы что, не знали, что есть люди, которых нельзя так оскорблять?!»' },
+            { c:'Еда', q:'Я решил питаться правильно.\nТеперь после каждого пончика пью воду.', a:'Здоровье растёт, пончики тоже.' },
+            { c:'Еда', q:'— Что на ужин?\n— Что найдёшь, то и твоё.', a:'— Нашёл холодильник.\n— Поздравляю, он твой.' },
+            { c:'Еда', q:'Если еда упала на пол в течение 5 секунд — она ещё твоя.', a:'Если 6 — ей нужен юрист.' },
+            // Животные
+            { c:'Животные', q:'Собака увидела кота, а кот увидел собаку.', a:'У обоих такие лица, будто они пришли на одно собеседование.' },
+            { c:'Животные', q:'Кот с утра сидит у миски и смотрит на меня в упор.\nЯ говорю: «Ты уже ел!»', a:'Кот: «Нет, это был другой я».' },
+            { c:'Животные', q:'Попугай, которого научили всему плохому, сказал бабушке:', a:'«Не ругайся при бабушке!»' },
+            { c:'Животные', q:'— Доктор, моя собака говорит со мной!\n— Правда? И что она говорит?', a:'— «Гав».\n— Это не говорит, это лает.\n— Но это же она ругается на вас!' },
+            { c:'Животные', q:'Почему кошки всегда падают на лапы?', a:'Потому что мы смотрим только на те падения, где они на лапах. Остальные — их секрет.' },
+            // Дизайн
+            { c:'Дизайн', q:'Сколько дизайнеров нужно, чтобы поменять лампочку?', a:'Один. Но сначала он сделает три варианта, и в каждом лампочка другого оттенка тёплого.' },
+            { c:'Дизайн', q:'Заказчик попросил сделать логотип побольше. Дизайнер увеличил его на 2%.', a:'Заказчик: «Вот теперь идеально!»' },
+            { c:'Дизайн', q:'Разработчик спрашивает дизайнера: «Какой это шрифт?»', a:'Дизайнер: «Не знаю, но он красивый». Разработчик: «Тогда будет Arial».' },
+            { c:'Дизайн', q:'Дизайнер: «Отступ должен быть 16 пикселей». Разработчик: «У меня 15».', a:'Дизайнер: «Я это вижу с другого конца комнаты».' },
+            { c:'Дизайн', q:'Почему в Figma никогда не бывает одиноко?', a:'Потому что всегда найдётся чужой курсор, который гоняет твои слои по макету.' },
+            { c:'Дизайн', q:'Файл «final_final_2_правки_ОК_точно» — что это?', a:'Это не название, это диагноз.' },
+            // Спорт и путешествия
+            { c:'Разное', q:'Турист в Египте:\n— Это пирамиды?\n— Да.\n— А почему они такие жёлтые?', a:'— Так это ж песок, а не краска.' },
+            { c:'Разное', q:'Муж-рыбак вернулся с рыбалки:\n— Улов?\n— Червей кормил.', a:'— Всех?\n— Да. Они ели лучше нас.' },
+            { c:'Разное', q:'Ограбление банка. Грабитель кричит: «Всем лежать! Деньги на стол!»\nКлиент: «Можно я сначала закончу заполнять заявку?»', a:'' },
+            { c:'Разное', q:'Один человек потерял кошелёк и сильно расстроился.', a:'Потом он потерял и расстройство: нашёл другой кошелёк.' },
+            { c:'Разное', q:'— Скажите, а у вас есть тот же телефон, только подешевле?\n— Есть. Только он без экрана.', a:'— Это ж нормально, я всё равно в него не смотрю.' },
+            { c:'Разное', q:'Космонавт вернулся на Землю и говорит жене:\n— Представляешь, там три месяца ни одного звонка с работы!', a:'— Потому что связь плохая.\n— Вот и я говорю: рай.' },
+            { c:'Разное', q:'Пират приходит в бар с попугаем на плече и магнитофоном в руке.\nБармен: «Что будете?»', a:'Пират: «Две порции тишины. Попугай уже всё сказал, а этот ещё поёт».' },
+            { c:'Разное', q:'Кот Максвелл крутился так долго, что сам удивился.', a:'— Я что, был вентилятором всё это время?' }
+        ];
+        const animeJokes = [
+            // Fairy Tail
+            { c:'Fairy Tail', q:'Нацу и Грей спорят, кто сильнее.', a:'Через пять минут спор переехал в гильдию, через десять — на крышу, через пятнадцать — крыши уже нет.' },
+            { c:'Fairy Tail', q:'— Почему Эльфман всегда кричит «мужик»?', a:'— Потому что тише кричать — не по-мужски.' },
+            { c:'Fairy Tail', q:'Люси вызвала духа, чтобы помочь с врагом.', a:'Дух появился, посмотрел на хаос и спросил: «Мне за это доплачивают?»' },
+            { c:'Fairy Tail', q:'Кана выпила бочку и сказала: «Пока хватит».', a:'Потом передумала и открыла вторую.' },
+            { c:'Fairy Tail', q:'Эрза проходит мимо кондитерской.', a:'Прохожие молча отодвигаются от окна, чтобы не мешать.' },
+            { c:'Fairy Tail', q:'Мастер Макаров любит порядок. Чтобы всё было ровно:', a:'— Сначала ломаем, потом ровняем. Так быстрее.' },
+            { c:'Fairy Tail', q:'Венди пытается помочь всем сразу.', a:'Вся гильдия: «Только не уходи, мы без тебя пропадём».' },
+            { c:'Fairy Tail', q:'Гажил смотрит на железный мост.', a:'Прохожие: «Не надо». Гажил: «Я только попробую».' },
+            // Black Clover
+            { c:'Black Clover', q:'Аста: «Я не сдамся!»', a:'Автор: «Хорошо, держи ещё один злой босс».' },
+            { c:'Black Clover', q:'Ноэль хочет похвалить Асту.', a:'Она открывает рот и говорит что-то вроде «Не думай, что ты крутой!».' },
+            { c:'Black Clover', q:'Черные Быки: самый слабый отряд на бумаге.', a:'На деле — самый громкий, самый странный и самый эффективный.' },
+            { c:'Black Clover', q:'Чарми готовит еду для всей команды.', a:'Всю еду уже съела сама Чарми, пока готовила.' },
+            { c:'Black Clover', q:'Фирал открывает портал, чтобы всех спасти.', a:'Но сначала он открывает портал к красивой девушке.' },
+            { c:'Black Clover', q:'— Как Ями выбирает место для лагеря?', a:'— Ищет, где поближе до туалета. Остальное неважно.' },
+            { c:'Black Clover', q:'Гаучe рассказывает про сестру в пятый раз за день.', a:'Все: «Мы знаем про Мари». Гаучe: «Нет, вы не всё знаете».' },
+            { c:'Black Clover', q:'Лак: «Я сегодня никого не бил».', a:'Врач: «У вас что-то случилось?»' },
+            // Fate
+            { c:'Fate', q:'Lancer ga shinda!', a:'Фанаты: «Это уже не новость, а погода».' },
+            { c:'Fate', q:'Сэйбер, Сэйбер Альтер, Сэйбер Лили…', a:'В Fate всегда можно найти Сэйбер, если у вас закончились идеи.' },
+            { c:'Fate', q:'Рин: «У меня нет денег».', a:'Фанаты: «Нет, у тебя есть, ты просто всё потратила на камни».' },
+            { c:'Fate', q:'Архер приготовил идеальный ужин.', a:'Шеф-повар: «Откуда у героя такие навыки?»\nАрхер: «Жизнь заставила».' },
+            { c:'Fate', q:'Гильгамеш открывает врата с оружием.', a:'Соперник: «Он что, вызвал весь оружейный магазин?»' },
+            { c:'Fate', q:'Искандар хочет завоевать мир.', a:'Вейвер: «Сначала купи карту».' },
+            { c:'Fate', q:'Порядок просмотра Fate:', a:'Сначала выбирай, потом путайся. Потом всё равно что-то пропустишь.' },
+            // Naruto
+            { c:'Naruto', q:'Наруто пытается объяснить Саске дружбу.', a:'Саске: «Слишком много слов. Давай драться».' },
+            { c:'Naruto', q:'Какаси читает книгу на любом задании.', a:'Враг: «Вы вообще меня видите?» Какаси: «Подожди, на самом интересном месте».' },
+            { c:'Naruto', q:'Теневые клоны — отличная идея.', a:'Пока они не начнут собираться вокруг холодильника все вместе.' },
+            { c:'Naruto', q:'— Что объединяет всех Хокаге?', a:'— Огромная гора бумажной работы.' },
+            // One Piece
+            { c:'One Piece', q:'Зоро идёт купить хлеб. Магазин в соседнем здании.', a:'Через три часа он найден на другом острове.' },
+            { c:'One Piece', q:'Луффи: «Я голоден!»', a:'Санджи: «Ты уже съел запас на неделю». Луффи: «Но я голоден!»' },
+            { c:'One Piece', q:'Чоппер: «Я не комплимент, глупый!»', a:'И радостно крутится на месте.' },
+            { c:'One Piece', q:'Нами любит деньги больше, чем ты думаешь.', a:'Ровно в тысячу раз больше.' },
+            // Dragon Ball
+            { c:'Dragon Ball', q:'Гоку и Фризы разговаривают 12 серий.', a:'За это время на планете успели выйти два сезона другого аниме.' },
+            { c:'Dragon Ball', q:'— Почему в Dragon Ball так много крика?', a:'— Потому что без крика сила не растёт. Проверено.' },
+            { c:'Dragon Ball', q:'Вегета: «Я принц всех сайянов!»', a:'Булма: «И что? Принц, помой посуду».' },
+            // Attack on Titan
+            { c:'Атака титанов', q:'Эрен: «Я убью всех титанов!»', a:'Армин: «Давай сначала составим план». Эрен: «План тоже убью».' },
+            { c:'Атака титанов', q:'Саша нашла картошку во время битвы.', a:'Командир: «Мы сражаемся». Саша: «Но картошка тёплая».' },
+            { c:'Атака титанов', q:'Леви: «В этом штабе слишком грязно».', a:'Титаны: «Нам тоже стыдно».' },
+            // JJK
+            { c:'Магическая битва', q:'Годзё: «Я самый сильный».', a:'Все: «Да, мы знаем, ты уже говорил. Три раза за серию».' },
+            { c:'Магическая битва', q:'Итадори съел палец проклятия.', a:'Врач: «Это не рекомендуется». Итадори: «Но ведь работает».' },
+            { c:'Магическая битва', q:'Нобара: «Мне нужен новый ремонт, и я не шучу».', a:'Враг: «Хорошо, хорошо, сейчас всё поправим».' },
+            // Demon Slayer
+            { c:'Клинок, рассекающий демонов', q:'Иноске ворвался в комнату со словами «Я КОРОЛЬ ГОР!»', a:'Хозяйка: «Ты сначала обувь сними».' },
+            { c:'Клинок, рассекающий демонов', q:'Зеницу плачет: «Я не хочу сражаться!»', a:'Через минуту он уже победил и снова спит.' },
+            { c:'Клинок, рассекающий демонов', q:'Танджиро всегда чует запахи.', a:'Включая запах плохого плана.' },
+            // MHA
+            { c:'Моя геройская академия', q:'Деку: «Я не буду плакать».', a:'Через 3 секунды он уже плачет, но с героической позой.' },
+            { c:'Моя геройская академия', q:'Бакуго: «Я не злой».', a:'Все, кто рядом: «Мы тебе верим, только отойди дальше».' },
+            { c:'Моя геройская академия', q:'Всемогущий всегда улыбается.', a:'Даже когда ему нужно в туалет и прямо сейчас.' },
+            // Death Note
+            { c:'Тетрадь смерти', q:'Рюк только хочет яблоко.', a:'Остальное человечество: «Вот это приоритеты».' },
+            { c:'Тетрадь смерти', q:'Эл ест сладкое с утра до ночи.', a:'Врач: «Это вредно». Эл: «Мне нужны мозги, а не здоровье».' },
+            // Bleach
+            { c:'Блич', q:'Ичиго: «Я хочу защитить всех».', a:'Новая арка: «Подержи ещё одного врага».' },
+            { c:'Блич', q:'Куросаки получил новую силу.', a:'Через 5 серий — ещё одну. Потому что так надо.' },
+            // JoJo
+            { c:'JoJo', q:'В JoJo все позы выглядят так, будто они не для людей.', a:'Но каждый всё равно пытается повторить.' },
+            { c:'JoJo', q:'Дио: «МУДА МУДА МУДА!»', a:'Джотаро: «ОРА ОРА ОРА!» Соседи: «Тише, пожалуйста».' },
+            { c:'JoJo', q:'Куджо Джотаро: «Yare yare daze».', a:'Это на любые проблемы: от врагов до сломанного чайника.' },
+            // OPM
+            { c:'Ванпанчмен', q:'Сайтама победил врага одним ударом.', a:'Зритель: «Ожидаемо». Сайтама: «Блин, скучно».' },
+            { c:'Ванпанчмен', q:'Генос: «Мастер, я хочу стать сильнее!»', a:'Сайтама: «Начни с того, чтобы не прилипать к полу».' },
+            // KonoSuba
+            { c:'Коносуба', q:'Аква: «Я богиня!»', a:'Казума: «Тогда почему ты не можешь вызвать официанта?»' },
+            { c:'Коносуба', q:'Мегумин взорвала поле, чтобы убить одного слизня.', a:'Дарнесс: «Хорошая работа, но дорого».' },
+            { c:'Коносуба', q:'Казума мечтает о спокойной жизни.', a:'Остальные: «Мы тебя тоже мечтаем».' },
+            // Chainsaw Man
+            { c:'Человек-бензопила', q:'Дэндзи хотел жить нормально.', a:'Нормально — это когда хлеб с вареньем и ничего больше.' },
+            { c:'Человек-бензопила', q:'Пауэр: «Я великая и могучая!»', a:'Дэндзи: «Ты только что уронила кастрюлю». Пауэр: «Это специально».' },
+            // Gintama
+            { c:'Гинтама', q:'Гинтоки подрабатывает везде.', a:'Но каждый раз уходит, потому что ему «не понравилось».' },
+            { c:'Гинтама', q:'В Gintama серьёзная арка начинается через 3 серии.', a:'До этого — три серии про сладости и пародии.' },
+            // Spy x Family
+            { c:'Семья шпиона', q:'Лойд: «Это обычная семья».', a:'У него жена-убийца и дочь-телепат. Нормально.' },
+            { c:'Семья шпиона', q:'Аня: «Хочу арахис».', a:'Лойд: «Хорошо». Весь мир: «Не спорьте с этим ребёнком».' },
+            // Frieren
+            { c:'Фрирен', q:'Фрирен: «Я быстро схожу и вернусь».', a:'Все остальные успели состариться.' },
+            { c:'Фрирен', q:'Фрирен любит коллекционировать странные заклинания.', a:'Особенно такие, от которых выходят нелепые результаты.' },
+            // Pokemon
+            { c:'Покемон', q:'Эш путешествует 25 лет.', a:'Всё ещё 10 лет. Покемоны: «Мы не против».' },
+            { c:'Покемон', q:'Пикачу: «Пика-пика!»', a:'Переводчик: «Я не знаю, но звучит как угроза».' },
+            // Evangelion
+            { c:'Евангелион', q:'Синдзи: «Я не хочу».', a:'Гэндо: «Тебя никто не спрашивал».' },
+            { c:'Евангелион', q:'Аска: «Я лучшая!»', a:'Рей: «...». Аска: «Что?!»' },
+            // Haikyuu
+            { c:'Волейбол!!', q:'Хината подпрыгивает за мячом.', a:'Камера снимает его 10 минут в замедлении.' },
+            // Other
+            { c:'Другое', q:'Герой аниме: «Я никогда не сдамся!»', a:'Сценарист: «Конечно, у нас ещё три сезона».' },
+            { c:'Другое', q:'Злодей рассказывает свой план.', a:'Герой за это время успевает отдохнуть, поесть и составить ответ.' },
+            { c:'Другое', q:'— Почему герои аниме кричат названия атак?', a:'— Чтобы враги успели подготовиться и уважать.' },
+            { c:'Другое', q:'Аниме-фанат: «Я посмотрю одну серию».', a:'Через три дня: «Я досмотрел сезон. Что дальше?»' },
+            { c:'Другое', q:'Тренировочный эпизод: герой учится целый час.', a:'Результат: «Новая техника». Враг: «Это нечестно».' }
+        ];
+
+        function jokeEl(j) {
+            const d = document.createElement('div');
+            d.className = 'joke';
+            d.innerHTML = '<span class="tag"></span><div class="q"></div><div class="a"></div><button class="btn">Показать ответ</button>';
+            d.querySelector('.tag').textContent = j.c;
+            d.querySelector('.q').textContent = j.q;
+            const btn = d.querySelector('button');
+            if (!j.a) { d.querySelector('.a').remove(); btn.remove(); return d; }
+            d.querySelector('.a').textContent = j.a;
+            btn.addEventListener('click', () => {
+                d.classList.toggle('open');
+                btn.textContent = d.classList.contains('open') ? 'Скрыть ответ' : 'Показать ответ';
+            });
+            return d;
+        }
+        function setupJokes(items, chipsId, listId, countId, randomBtnId, randomBoxId) {
+            const list = document.getElementById(listId);
+            const count = document.getElementById(countId);
+            let current = items;
+            function render() {
+                list.innerHTML = '';
+                current.forEach(j => list.appendChild(jokeEl(j)));
+                count.textContent = 'Показано шуток: ' + current.length + ' из ' + items.length;
+            }
+            makeChips(document.getElementById(chipsId), items, j => j.c, c => {
+                current = c === 'Все' ? items : items.filter(j => j.c === c);
+                render();
+            });
+            render();
+            if (randomBtnId) {
+                let last = -1;
+                document.getElementById(randomBtnId).addEventListener('click', () => {
+                    let i;
+                    do { i = Math.floor(Math.random() * current.length); } while (i === last && current.length > 1);
+                    last = i;
+                    const box = document.getElementById(randomBoxId);
+                    box.innerHTML = '';
+                    const q = document.createElement('div'); q.textContent = current[i].q;
+                    box.appendChild(q);
+                    if (current[i].a) {
+                        const a = document.createElement('div'); a.textContent = current[i].a;
+                        a.style.cssText = 'color:#a78bfa;font-weight:600;margin-top:.6rem;white-space:pre-line;';
+                        box.appendChild(a);
+                    }
+                });
+            }
+        }
+        setupJokes(jokes, 'joke-chips', 'jokes-list', 'joke-count', 'rj-btn', 'rj-q');
+        setupJokes(animeJokes, 'anime-chips', 'anime-jokes', 'anime-count');
+
+        /* ---------- видео и музыка (без встроенного плеера по умолчанию) ---------- */
+        const isFile = location.protocol === 'file:';
+        const YT = 'https://www.youtube.com/watch?v=';
+        const YS = 'https://www.youtube.com/results?search_query=';
+
+        function mediaCard(m, badge) {
+            const el = document.createElement('div');
+            el.className = 'media';
+            const url = m.id ? YT + m.id : YS + encodeURIComponent(m.s || m.t);
+            el.innerHTML =
+                '<a class="media-thumb" target="_blank" rel="noopener noreferrer">' +
+                '<div class="fallback"></div><img alt="" loading="lazy"><div class="play">▶</div></a>' +
+                '<div class="media-body"><span class="badge"></span><h3></h3><p></p>' +
+                '<div class="media-actions"></div></div>';
+            const thumb = el.querySelector('.media-thumb');
+            thumb.href = url;
+            el.querySelector('.fallback').textContent = m.e || '🎬';
+            el.querySelector('.fallback').style.background = 'linear-gradient(135deg,#312e81,#6d28d9)';
+            const img = el.querySelector('img');
+            if (m.id) {
+                img.src = 'https://img.youtube.com/vi/' + m.id + '/hqdefault.jpg';
+                img.onerror = () => img.remove();
+            } else {
+                img.remove();
+            }
+            el.querySelector('.badge').textContent = badge + ' · ' + m.c;
+            el.querySelector('h3').textContent = m.t;
+            el.querySelector('p').textContent = m.d;
+            const actions = el.querySelector('.media-actions');
+            const open = document.createElement('a');
+            open.className = 'btn solid';
+            open.href = url; open.target = '_blank'; open.rel = 'noopener noreferrer';
+            open.textContent = m.id ? 'Открыть на YouTube ↗' : 'Найти на YouTube ↗';
+            actions.appendChild(open);
+            if (m.id && !isFile) {
+                const b = document.createElement('button');
+                b.className = 'btn';
+                b.textContent = 'Плеер здесь';
+                b.addEventListener('click', () => {
+                    const w = document.createElement('div');
+                    w.className = 'player-wrap';
+                    const f = document.createElement('iframe');
+                    f.src = 'https://www.youtube.com/embed/' + m.id + '?autoplay=1&rel=0';
+                    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+                    f.referrerPolicy = 'strict-origin-when-cross-origin';
+                    f.allowFullscreen = true;
+                    w.appendChild(f);
+                    thumb.replaceWith(w);
+                    b.remove();
+                });
+                actions.appendChild(b);
+            }
+            return el;
+        }
+        function setupMedia(items, badge, chipsId, gridId, countId) {
+            const grid = document.getElementById(gridId);
+            const count = document.getElementById(countId);
+            function render(list) {
+                grid.innerHTML = '';
+                list.forEach(m => grid.appendChild(mediaCard(m, badge)));
+                if (count) count.textContent = 'Показано: ' + list.length + ' из ' + items.length;
+            }
+            if (chipsId) makeChips(document.getElementById(chipsId), items, m => m.c, c => render(c === 'Все' ? items : items.filter(m => m.c === c)));
+            render(items);
+        }
+
+        const videos = [
+            // Классика интернета
+            { c:'Классика', e:'🎤', id:'dQw4w9WgXcQ', t:'Rickroll — Never Gonna Give You Up', d:'Самый известный розыгрыш: тебе обещают одно, а показывают это.' },
+            { c:'Классика', e:'👶', id:'_OBlgSz8sSM', t:'Charlie bit my finger', d:'Один из первых вирусных роликов YouTube.' },
+            { c:'Классика', e:'🎧', id:'KmtzQCSh6xk', t:'Numa Numa', d:'Парень поёт перед веб-камерой, и это увидел весь мир.' },
+            { c:'Классика', e:'🌈', id:'OQSNhk5ICTI', t:'Double Rainbow', d:'Человек в полном восторге от двойной радуги.' },
+            { c:'Классика', e:'🐼', id:'FzRH3iTQPrk', t:'Sneezing Baby Panda', d:'Панда чихнула, интернет улыбнулся.' },
+            { c:'Классика', e:'🕺', id:'dMH0bHeiRNg', t:'Evolution of Dance', d:'Танцы разных эпох за шесть минут.' },
+            { c:'Классика', e:'⚡', id:'mLyOj_QD4a4', t:'Leeroy Jenkins', d:'Рейд, план, и один человек с криком «ЛИРОООЙ!»' },
+            { c:'Классика', e:'🔊', id:'EwTZ2xpQwpA', t:'Chocolate Rain', d:'Глубокий голос и безумно узнаваемый ролик.' },
+            { c:'Классика', e:'🍍', id:'Ct6BUPvE2sM', t:'PPAP — Pen-Pineapple-Apple-Pen', d:'Абсурдная песня на 45 секунд, которая взорвала сеть.' },
+            { c:'Классика', e:'🐱', id:'J---aiyznGQ', t:'Keyboard Cat', d:'Кот играет на клавишах. Дальше вы знаете.' },
+            // Коты и животные
+            { c:'Коты и животные', e:'🐱', s:'Maxwell the cat dingle dingle spinning cat', t:'Кот Максвелл (Maxwell the Cat)', d:'Чёрно-белый кот крутится под бодрую мелодию. Откроется поиск, выбирай любой вариант.' },
+            { c:'Коты и животные', e:'🐈', s:'Maxwell cat meme compilation', t:'Максвелл: подборка мемов', d:'Кот Максвелл в разных ситуациях: от офиса до космоса.' },
+            { c:'Коты и животные', e:'🐈‍⬛', s:'Oiia oiia cat spinning meme', t:'Oiiaioiiiai — кот крутится', d:'Ещё один вращающийся кот, мемная классика новой эпохи.' },
+            { c:'Коты и животные', e:'🐶', s:'dog meme funny compilation', t:'Собаки-мемы: смешная подборка', d:'Когда пёс не понимает, что от него хотят.' },
+            { c:'Коты и животные', e:'🦆', s:'ducks funny videos compilation meme', t:'Уточки и их странные дела', d:'Утки, гуси и прочие птицы, которым нельзя доверять.' },
+            // Пираты
+            { c:'Пираты', e:'🏴‍☠️', s:'пират с магнитофоном мем', t:'Пират с магнитофоном', d:'Пират, магнитофон и музыка, которая точно не подходит к морю. Результаты поиска.' },
+            { c:'Пираты', e:'📻', s:'pirate with boombox meme', t:'Pirate with boombox (мем)', d:'Тот же мем, только английским поиском: больше версий.' },
+            { c:'Пираты', e:'🦜', s:'pirate meme video funny parrot', t:'Пираты и попугаи: смешные ролики', d:'Попугай знает пиратский язык лучше капитана.' },
+            { c:'Пираты', e:'⚓', s:'Yo ho yo ho a pirates life for me meme', t:'Йо-хо-хо, пираты-мемы', d:'Классические пиратские песни из мемов.' },
+            // Аниме
+            { c:'Аниме', e:'⚔️', s:'Lancer ga shinda meme', t:'Lancer ga shinda! (мем)', d:'«Lancer умер!»: мем про вечную смерть Lancer в Fate.' },
+            { c:'Аниме', e:'🚽', s:'Yami Sukehiro toilet meme black clover', t:'Ями Сукэхиро и туалеты', d:'Фанатский мем про любовь капитана Ями к туалетам.' },
+            { c:'Аниме', e:'🔥', s:'Fairy Tail funny moments', t:'Fairy Tail: смешные моменты', d:'Нацу, Грей, Эрза и вечное разрушение городов.' },
+            { c:'Аниме', e:'🤣', s:'Fairy Tail meme compilation', t:'Fairy Tail: подборка мемов', d:'Мемы и приколы по гильдии, которая всегда виновата.' },
+            { c:'Аниме', e:'🌀', s:'anime memes compilation funny', t:'Аниме-мемы: подборка', d:'Смешные моменты из разных аниме.' },
+            { c:'Аниме', e:'🥷', s:'Naruto funny moments memes', t:'Naruto: смешные моменты', d:'Когда шиноби забывают, что они взрослые.' },
+            { c:'Аниме', e:'🏴', s:'Black Clover funny moments Yami', t:'Black Clover: смешные моменты Ями', d:'Грозный капитан и его необычные приоритеты.' },
+            // Игры и интернет
+            { c:'Игры и интернет', e:'⚰️', id:'j9V78UbdzWI', t:'Coffin Dance', d:'Танцующие гробовщики из Ганы, мем про неудачи.' },
+            { c:'Игры и интернет', e:'🦀', id:'LDU_Txk06tM', t:'Crab Rave', d:'Краб-рейв, любимый фон для мемов про победу и поражение.' },
+            { c:'Игры и интернет', e:'🎮', s:'Skyrim memes funny video compilation', t:'Skyrim: мемы и баги', d:'Стрела в колене и прочие традиционные радости.' },
+            { c:'Игры и интернет', e:'🧱', s:'Minecraft funny moments memes compilation', t:'Minecraft: смешные моменты', d:'Крипер подкрался, а дальше всё ясно.' },
+            { c:'Игры и интернет', e:'🤡', s:'funniest internet memes compilation 2026', t:'Подборка свежих мемов 2026', d:'То, над чем смеются прямо сейчас.' }
+        ];
+        setupMedia(videos, '🎬 видео', 'video-chips', 'video-grid', 'video-count');
+        if (isFile) { /* по умолчанию ничего менять не нужно: плеер скрыт */ }
+        else document.getElementById('video-note').textContent = 'Видео открывается на YouTube в новой вкладке. Для роликов с точной ссылкой есть кнопка «Плеер здесь»: если плеер покажет ошибку, просто откройте ролик на YouTube.';
+
+        const music = [
+            { c:'Классика', e:'🎤', id:'dQw4w9WgXcQ', t:'Rick Astley — Never Gonna Give You Up', d:'Песня 1987 года, ставшая мемом номер один.' },
+            { c:'Классика', e:'🐱', id:'QH2-TGUlwu4', t:'Nyan Cat', d:'Радужный кот с поп-тартом, 8-битная классика.' },
+            { c:'Классика', e:'🎶', id:'2Z4m4lnjxkY', t:'Trololo — Эдуард Хиль', d:'Песня без слов, которая покорила интернет.' },
+            { c:'Классика', e:'🎷', id:'kxopViU98Xo', t:'Epic Sax Guy', d:'Саксофон, который невозможно забыть.' },
+            { c:'Классика', e:'💃', id:'9bZkp7q19f0', t:'PSY — Gangnam Style', d:'Лошадиный танец, которого ждал весь мир.' },
+            { c:'Классика', e:'⭐', id:'L_jWHffIx5E', t:'Smash Mouth — All Star', d:'Вечный мем и классика всех шрековых подборок.' },
+            { c:'Классика', e:'🏜️', id:'y6120QOlsfU', t:'Darude — Sandstorm', d:'Песня, под которую хочется кричать «Dun dun dun dun».' },
+            { c:'Классика', e:'🦈', id:'XqZsoesa55w', t:'Baby Shark', d:'Если слышали один раз — не забудете никогда.' },
+            { c:'Классика', e:'🌅', id:'djV11Xbc914', t:'a-ha — Take On Me', d:'Клип с рисованным героем и вечные высокие ноты.' },
+            { c:'Классика', e:'🦀', id:'LDU_Txk06tM', t:'Noisestorm — Crab Rave', d:'Музыка для любого мема про триумф.' },
+            { c:'Классика', e:'⚰️', id:'j9V78UbdzWI', t:'Astronomia — Coffin Dance', d:'Мелодия, из-за которой гробы летают.' },
+            // Коты и пираты
+            { c:'Коты и пираты', e:'🐱', s:'Maxwell cat theme song dingle dingle music', t:'Тема кота Максвелла', d:'Бодрая мелодия, под которую крутится чёрно-белый кот.' },
+            { c:'Коты и пираты', e:'🐈‍⬛', s:'Oiia oiia song cat', t:'Oiiaioiiiai — песня', d:'Музыка вращающегося кота.' },
+            { c:'Коты и пираты', e:'🏴‍☠️', s:'pirate boombox music meme song', t:'Музыка пирата с магнитофоном', d:'Что именно играет у пирата? Выбирай версию в результатах.' },
+            { c:'Коты и пираты', e:'⚓', s:'He is a pirate Pirates of the Caribbean theme meme', t:'He\'s a Pirate (мемная классика)', d:'Музыкальная тема всех пиратских шуток.' },
+            { c:'Коты и пираты', e:'🦜', s:'sea shanty Wellerman meme', t:'Wellerman — морская песня-мем', d:'Морская шанти, которая когда-то захватила TikTok.' },
+            // Аниме
+            { c:'Аниме', e:'💃', s:'Caramelldansen', t:'Caramelldansen (Каралем-даннсен)', d:'Милая шведская песня, превратившаяся в аниме-мем.' },
+            { c:'Аниме', e:'🍎', s:'Bad Apple Touhou', t:'Bad Apple!! (Touhou)', d:'Чёрно-белый клип, который запускали на всём подряд.' },
+            { c:'Аниме', e:'🐉', s:'Dragon Ball Cha-La Head-Cha-La opening', t:'Cha-La Head-Cha-La', d:'Опенинг, от которого хочется собрать драконов.' },
+            { c:'Аниме', e:'🔥', s:'Fairy Tail main theme opening', t:'Fairy Tail: главная тема', d:'Мелодия, при которой гильдия начинает ломать город.' },
+            { c:'Аниме', e:'⚔️', s:'Fate stay night opening song', t:'Fate/stay night: музыка', d:'Музыка про героев, у которых всё сложно. Спойлеры про Lancer прилагаются.' },
+            { c:'Аниме', e:'🕺', s:'Dame da ne meme song Yakuza', t:'Dame Da Ne', d:'Мелодия, под которую герой делает странные движения.' },
+            { c:'Аниме', e:'🎌', s:'anime opening memes compilation', t:'Аниме-опенинги-мемы', d:'Подборка опенингов, которые все знают наизусть.' },
+            { c:'Аниме', e:'🌀', s:'Naruto Sadness and Sorrow meme music', t:'Sadness and Sorrow — Naruto', d:'Грустная мелодия, которую используют в смешных мемах.' }
+        ];
+        setupMedia(music, '🎵 музыка', 'music-chips', 'music-grid', 'music-count');
+
+        const animeMedia = [
+            { c:'Fate', e:'⚔️', s:'Lancer ga shinda', t:'Lancer ga shinda!', d:'Фирменная фраза Fate: «Lancer умер!»' },
+            { c:'Fate', e:'🍚', s:'Fate Saber funny moments', t:'Fate: смешные моменты Сэйбер', d:'Голодная королева и её любимые блюда.' },
+            { c:'Fate', e:'👑', s:'Fate Gilgamesh funny moments', t:'Гильгамеш: смешные моменты', d:'Самый уверенный герой во всех мирах.' },
+            { c:'Black Clover', e:'🚽', s:'Yami Sukehiro toilet', t:'Ями Сукэхиро и туалеты', d:'Фанатская шутка про капитана Black Clover.' },
+            { c:'Black Clover', e:'📢', s:'Black Clover funny moments Asta', t:'Black Clover: Аста — смешные моменты', d:'Громкий и упрямый парень без магии.' },
+            { c:'Black Clover', e:'🍰', s:'Black Clover Charmy funny', t:'Чарми и еда', d:'Маленькая девочка с огромным аппетитом.' },
+            { c:'Fairy Tail', e:'🔥', s:'Fairy Tail funny moments', t:'Fairy Tail: смешные моменты', d:'Нацу, Грей, Эрза, Люси и вечные разрушения.' },
+            { c:'Fairy Tail', e:'🐟', s:'Happy Fairy Tail funny', t:'Хэппи и рыба', d:'Синий кот-летун и его бесконечная любовь к рыбе.' },
+            { c:'Fairy Tail', e:'🍰', s:'Erza Fairy Tail funny cake', t:'Эрза и торт', d:'Когда торт — самое важное в жизни.' },
+            { c:'Naruto', e:'🍥', s:'Naruto funny moments', t:'Naruto: смешные моменты', d:'Шиноби, которые забывают, что они взрослые.' },
+            { c:'One Piece', e:'🏴‍☠️', s:'One Piece funny moments Zoro lost', t:'One Piece: Зоро теряется', d:'Самый надёжный навигатор — тот, кто не умеет ходить прямо.' },
+            { c:'One Piece', e:'🍖', s:'One Piece Luffy funny moments', t:'One Piece: Луффи — смешные моменты', d:'Резиновый капитан и его любимое мясо.' },
+            { c:'Dragon Ball', e:'💥', s:'Dragon Ball Z funny moments', t:'Dragon Ball: смешные моменты', d:'Гоку и друзья в самых нелепых ситуациях.' },
+            { c:'Атака титанов', e:'🧹', s:'Attack on Titan Levi funny moments', t:'Леви и чистота', d:'Самый страшный воин, у которого страсть к уборке.' },
+            { c:'Магическая битва', e:'🕶️', s:'Jujutsu Kaisen Gojo funny moments', t:'Годзё: смешные моменты', d:'Самый сильный маг и самый несерьёзный человек.' },
+            { c:'JoJo', e:'🕺', s:'JoJo funny moments poses', t:'JoJo: позы и мемы', d:'Позы, которые нельзя повторить без боли.' },
+            { c:'Ванпанчмен', e:'🛒', s:'One Punch Man Saitama funny moments', t:'Сайтама: смешные моменты', d:'Герой, которому скучно побеждать.' },
+            { c:'Коносуба', e:'💥', s:'KonoSuba funny moments Megumin', t:'KonoSuba: Мегумин и взрывы', d:'Один выстрел в день — и никакого недовольства.' },
+            { c:'Другое', e:'🎌', s:'anime memes compilation', t:'Подборка аниме-мемов', d:'Свежие и старые мемы из аниме-мира.' },
+            { c:'Другое', e:'😂', s:'anime funny moments compilation', t:'Смешные моменты из аниме', d:'Сборники смешных сцен из разных сериалов.' }
+        ];
+        const animeGrid = document.getElementById('anime-media');
+        animeMedia.forEach(m => animeGrid.appendChild(mediaCard(m, '🎬 аниме')));
+    </script>
+</body>
+</html>
