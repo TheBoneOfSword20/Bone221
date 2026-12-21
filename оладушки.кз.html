@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hardware & Peripheral Guide — Справочник ПК</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #38bdf8;
+            --accent-hover: #0284c7;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --danger-color: #ef4444;
+            --warning-color: #f59e0b;
+            --success-color: #10b981;
+            --font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background-color: var(--bg-color); color: var(--text-main); font-family: var(--font-family); line-height: 1.6; display: flex; flex-direction: column; min-height: 100vh; }
+        header { background-color: rgba(15, 23, 42, 0.9); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border-color); padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.4rem; font-weight: 700; color: var(--accent-color); text-transform: uppercase; letter-spacing: 1px; }
+        nav { display: flex; gap: 8px; flex-wrap: wrap; }
+        .nav-btn, .ext-btn { background: transparent; border: 1px solid transparent; color: var(--text-muted); padding: 0.6rem 1rem; border-radius: 8px; cursor: pointer; font-size: 0.9rem; font-weight: 600; text-decoration: none; transition: all 0.3s ease; display: inline-flex; align-items: center; }
+        .nav-btn:hover, .ext-btn:hover { color: var(--text-main); background-color: rgba(255, 255, 255, 0.05); }
+        .nav-btn.active { color: var(--accent-color); border-color: var(--accent-color); background-color: rgba(56, 189, 248, 0.1); }
+        .ext-btn.buffer-btn { border-color: var(--warning-color); color: var(--warning-color); }
+        .ext-btn.buffer-btn:hover { background-color: rgba(245, 158, 11, 0.15); }
+        .ext-btn.newsite-btn { border-color: var(--success-color); color: var(--success-color); }
+        .ext-btn.newsite-btn:hover { background-color: rgba(16, 185, 129, 0.15); }
+        .ext-btn.blender-btn { border-color: #fb923c; color: #fb923c; }
+        .ext-btn.blender-btn:hover { background-color: rgba(251, 146, 60, 0.15); }
+        .ext-btn.figma-btn { border-color: #a78bfa; color: #a78bfa; }
+        .ext-btn.figma-btn:hover { background-color: rgba(167, 139, 250, 0.15); }
+        main { flex: 1; max-width: 1200px; width: 100%; margin: 2rem auto; padding: 0 1.5rem; }
+        .page-section { display: none; animation: fadeIn 0.4s ease-in-out; }
+        .page-section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        h1 { font-size: 2.2rem; margin-bottom: 1rem; color: var(--accent-color); }
+        h2 { font-size: 1.5rem; margin: 1.5rem 0 1rem; color: var(--text-main); border-bottom: 2px solid var(--border-color); padding-bottom: 0.4rem; }
+        h3 { font-size: 1.2rem; margin-bottom: 0.5rem; color: var(--accent-color); }
+        p { margin-bottom: 1rem; color: var(--text-muted); }
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+        .card { background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; transition: transform 0.2s ease, border-color 0.2s ease; }
+        .card:hover { transform: translateY(-4px); border-color: var(--accent-color); }
+        .table-container { overflow-x: auto; margin-bottom: 2rem; border-radius: 8px; border: 1px solid var(--border-color); }
+        table { width: 100%; border-collapse: collapse; background-color: var(--card-bg); text-align: left; }
+        th, td { padding: 1rem; border-bottom: 1px solid var(--border-color); }
+        th { background-color: rgba(0, 0, 0, 0.2); color: var(--accent-color); font-weight: 600; }
+        tr:last-child td { border-bottom: none; }
+        .step-list { list-style: none; counter-reset: step-counter; margin-bottom: 2rem; }
+        .step-list li { counter-increment: step-counter; position: relative; padding: 1rem 1rem 1rem 3.5rem; margin-bottom: 1rem; background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; }
+        .step-list li::before { content: counter(step-counter); position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); background-color: var(--accent-color); color: var(--bg-color); font-weight: bold; width: 1.8rem; height: 1.8rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .alert { padding: 1rem 1.2rem; border-radius: 8px; margin-bottom: 1rem; border-left: 4px solid; background-color: var(--card-bg); }
+        .alert-danger { border-color: var(--danger-color); }
+        .alert-warning { border-color: var(--warning-color); }
+        .alert-success { border-color: var(--success-color); }
+        .alert .title { font-weight: bold; display: block; margin-bottom: 0.3rem; }
+        .img-container { text-align: center; margin: 1.5rem 0; background: var(--card-bg); padding: 1rem; border-radius: 12px; border: 1px solid var(--border-color); }
+        .img-container img { max-width: 100%; height: auto; border-radius: 8px; }
+        footer { background-color: #090d16; border-top: 1px solid var(--border-color); padding: 1.5rem; text-align: center; color: var(--text-muted); font-size: 0.9rem; margin-top: auto; }
+        @media (max-width: 768px) { header { flex-direction: column; gap: 1rem; } nav { flex-wrap: wrap; justify-content: center; } }
+            .ext-btn.home-btn { border-color: #f472b6; color: #f472b6; }
+        .ext-btn.home-btn:hover { background-color: rgba(244, 114, 182, 0.15); }
+</style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">ЭЭЭЭЭ, А КАК РУЛИТЬ!!!!</div>
+        <nav>
+            <button class="nav-btn active" onclick="switchTab('home', this)">Главная</button>
+            <button class="nav-btn" onclick="switchTab('hardware', this)">Устройство ПК</button>
+            <button class="nav-btn" onclick="switchTab('peripherals', this)">Периферия</button>
+            <button class="nav-btn" onclick="switchTab('diagnostics', this)">Диагностика</button>
+            <button class="nav-btn" onclick="switchTab('safety', this)">ТБ и Осанка</button>
+            <a href="answers.html" class="ext-btn newsite-btn">Answers</a>
+            <a href="index.html" class="ext-btn home-btn">🏠 Главная</a>
+            <a href="buffer.html" class="ext-btn buffer-btn">🗂 Разделы</a>
+            <a href="blender.html" class="ext-btn blender-btn">🎨 Бльеньдьерь</a>
+            <a href="figma.html" class="ext-btn figma-btn">✏️ Figma</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ==================== СТРАНИЦА 1: ГЛАВНАЯ ==================== -->
+        <section id="home" class="page-section active">
+            <h1>Интерактивный справочник по ПК и Периферии</h1>
+            <p>Данный ресурс содержит систематизированные руководства по устройству компьютера, правильному выбору комплектующих, настройке, диагностике неисправностей и технике безопасности.</p>
+            
+            <h2>Профилактическое обслуживание ПК</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>1. Очистка от пыли</h3>
+                    <p>Продувка системного блока сжатым воздухом или кисточкой (особенно лопастей кулеров и радиаторов).</p>
+                </div>
+                <div class="card">
+                    <h3>2. Замена термопасты</h3>
+                    <p>Обновление термоинтерфейса на процессоре и видеокарте 1 раз в 1–3 года.</p>
+                </div>
+                <div class="card">
+                    <h3>3. Система охлаждения</h3>
+                    <p>Проверка вентиляторов на люфты, треск и смазка подшипников при шуме.</p>
+                </div>
+                <div class="card">
+                    <h3>4. Кабель-менеджмент</h3>
+                    <p>Укладка проводов внутри корпуса для улучшения воздушных потоков.</p>
+                </div>
+                <div class="card">
+                    <h3>5. Диагностика дисков</h3>
+                    <p>Мониторинг S.M.A.R.T. (CrystalDiskInfo), дефрагментация HDD и очистка хлама.</p>
+                </div>
+                <div class="card">
+                    <h3>6. Софт и Драйверы</h3>
+                    <p>Обновление BIOS, чипсета, видеодрайверов и очистка автозагрузки ОС.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== СТРАНИЦА 2: УСТРОЙСТВО ПК ==================== -->
+        <section id="hardware" class="page-section">
+            <h1>Устройство ПК и Комплектующие</h1>
+            <h2>Классификация компонентов ПК</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Категория</th>
+                            <th>Устройство</th>
+                            <th>Назначение</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td rowspan="7"><strong>Внутренние</strong></td>
+                            <td>Процессор (CPU)</td>
+                            <td>Считает задачи, запускает приложения и управляет работой всей системы.</td>
+                        </tr>
+                        <tr>
+                            <td>Материнская плата</td>
+                            <td>Связующее звено для обеспечения взаимодействия всех компонентов.</td>
+                        </tr>
+                        <tr>
+                            <td>Оперативная память (RAM)</td>
+                            <td>Временная быстрая память для запущенных программ (стирается при выключении).</td>
+                        </tr>
+                        <tr>
+                            <td>Видеокарта (GPU)</td>
+                            <td>Обрабатывает и выводит графику в играх и приложениях.</td>
+                        </tr>
+                        <tr>
+                            <td>Накопитель (SSD / HDD)</td>
+                            <td>Постоянный склад для ОС, программ и личных файлов.</td>
+                        </tr>
+                        <tr>
+                            <td>Блок питания (PSU)</td>
+                            <td>Преобразует 220V в нужные напряжения для питания комплектующих.</td>
+                        </tr>
+                        <tr>
+                            <td>Система охлаждения</td>
+                            <td>Отводит тепло от ЦП и ГПУ, предотвращая троттлинг.</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="6"><strong>Внешние</strong></td>
+                            <td>Монитор</td>
+                            <td>Устройство вывода визуальной информации.</td>
+                        </tr>
+                        <tr>
+                            <td>Клавиатура и мышь</td>
+                            <td>Устройства ввода и управления.</td>
+                        </tr>
+                        <tr>
+                            <td>Наушники / Колонки</td>
+                            <td>Устройства вывода звукового сигнала.</td>
+                        </tr>
+                        <tr>
+                            <td>Микрофон</td>
+                            <td>Устройство захвата и ввода аудиосигнала.</td>
+                        </tr>
+                        <tr>
+                            <td>Принтер / МФУ</td>
+                            <td>Вывод цифровой информации на бумажный носитель.</td>
+                        </tr>
+                        <tr>
+                            <td>Веб-камера</td>
+                            <td>Захват и трансляция видеосигнала.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Устройство и схема материнской платы</h2>
+            <p>Наглядная схема компонентов, разъемов, чипсетов (северный/южный мост) и слотов расширения материнской платы:</p>
+            <div class="img-container">
+                <img src="Motherboard_mini.jpg" alt="Схема материнской платы">
+            </div>
+
+            <h2>Параметры выбора Процессора (CPU)</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Параметр</th>
+                            <th>За что отвечает</th>
+                            <th>Рекомендации по выбору</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Ядра (Cores)</strong></td>
+                            <td>Количество одновременно выполняемых задач</td>
+                            <td>Офис: 4–6 | Игры: 6–8 | Работа/Монтаж: 12–24+</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Потоки (Threads)</strong></td>
+                            <td>Виртуальные обработчики на ядро (SMT/HT)</td>
+                            <td>Обычно в 2 раза больше ядер (напр. 8 ядер / 16 потоков).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Частота (GHz)</strong></td>
+                            <td>Количество операций в секунду</td>
+                            <td>Высокая частота (Boost от 4.5–5.5+ ГГц) важна для игр.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Кэш L3</strong></td>
+                            <td>Быстрый буфер данных процессора</td>
+                            <td>Критичен для игр (от 32 МБ, у моделей AMD X3D — до 100+ МБ).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>TDP (Тепловыделение)</strong></td>
+                            <td>Выделяемая тепловая мощность (Вт)</td>
+                            <td>До 65 Вт — башенный кулер; от 105–250 Вт — СЖО/топ-башня.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Параметры выбора ОЗУ (RAM)</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Параметр</th>
+                            <th>Назначение</th>
+                            <th>Оптимальные значения</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Стандарт</td>
+                            <td>Тип памяти и совместимость</td>
+                            <td>DDR5 (актуальный), DDR4 (устаревающие системы).</td>
+                        </tr>
+                        <tr>
+                            <td>Объём</td>
+                            <td>Емкость памяти</td>
+                            <td>16 ГБ (минимум) | 32 ГБ (игры/стандарт) | 64+ ГБ (3D/видео).</td>
+                        </tr>
+                        <tr>
+                            <td>Тайминги (Latency)</td>
+                            <td>Задержка отклика (CL)</td>
+                            <td>Чем ниже, тем лучше (для DDR5 оптимально CL30–CL32).</td>
+                        </tr>
+                        <tr>
+                            <td>Режим работы</td>
+                            <td>Канальность передачи</td>
+                            <td>Обязательно 2 планки (двухканальный режим).</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ==================== СТРАНИЦА 3: ПЕРИФЕРИЯ И НАСТРОЙКА ==================== -->
+        <section id="peripherals" class="page-section">
+            <h1>Настройка и Обслуживание Периферии</h1>
+            <h2>Правила ухода за Клавиатурой и Мышью</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>Клавиатура</h3>
+                    <p>• <strong>Не жрать за компом:</strong> крошки и залития убивают механику.<br>• <strong>Без грубой силы:</strong> не нажимай клавиши со всей дури.<br>• <strong>Чистота:</strong> регулярно чисти корпус и кейкапы.<br>• <strong>Аккуратность с кабелем:</strong> не дергай за провод при отключении.</p>
+                </div>
+                <div class="card">
+                    <h3>Мышь</h3>
+                    <p>• <strong>Используй коврик:</strong> без него сотрется нижняя часть мыши и забьется сенсор.<br>• <strong>Без избыточного давления:</strong> избегай резких сильных ударов по кликам.<br>• <strong>Фиксация кабеля:</strong> используй стяжки-липучки для фиксации провода.</p>
+                </div>
+            </div>
+
+            <h2>Сравнение Сканера и МФУ</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Критерий</th>
+                            <th>Сканер</th>
+                            <th>МФУ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Питание</strong></td>
+                            <td>Мелкий блок питания.</td>
+                            <td>Прожорливый монстр. Нельзя втыкать в хлипкие удлинители с обогревателями.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Оптика и нагрев</strong></td>
+                            <td>Обычная лампа, обжечься не о что.</td>
+                            <td>Мощный лазер и термоузел. Руки сразу после печати не совать — ожог!</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Расходники</strong></td>
+                            <td>Чистое стекло.</td>
+                            <td>Склад тонера. При замене можно испачкаться (смывать строго холодной водой!).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Движущиеся части</strong></td>
+                            <td>Медленная каретка под стеклом.</td>
+                            <td>Затягивает бумагу как пулемет — береги пальцы и волосы.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Шум и озон</strong></td>
+                            <td>Бесшумный.</td>
+                            <td>Шумит и выделяет озон при долгой печати — ставь в проветриваемое место.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Гигиена и безопасность при использовании Наушников</h2>
+            <div class="alert alert-warning">
+                <span class="title">Основные правила безопасности для слуха:</span>
+                <ul>
+                    <li><strong>Громкость:</strong> Держи звук в пределах 60%. Не глуши себя на максимум.</li>
+                    <li><strong>Перерывы:</strong> Слушаешь музыку час — сними наушники на 10 минут, дай перепонкам отдохнуть.</li>
+                    <li><strong>Гигиена:</strong> Регулярно чисти и протирай амбушюры антисептиком. Не давай свои наушники друзьям (это личная вещь, как зубная щетка).</li>
+                    <li><strong>Улица и сон:</strong> Вырубай шумодав на переходах и вытаскивай один наушник. Не спи в наушниках во избежание травм ушной раковины и обрыва проводов.</li>
+                </ul>
+            </div>
+
+            <h2>Алгоритм настройки Монитора</h2>
+            <ol class="step-list">
+                <li><strong>Подключение кабеля:</strong> Вставь кабель (HDMI или DisplayPort) строго в видеокарту (в нижней части системника), а не в материнскую плату. Питание — в розетку.</li>
+                <li><strong>Частота обновления:</strong> Зайдите в <i>Параметры → Система → Дисплей → Дополнительно</i> и выставите максимальные Гц (напр. 144 Гц).</li>
+                <li><strong>Коррекция изображения:</strong> Настройте яркость, контрастность и родное (нативное) разрешение экрана.</li>
+            </ol> 
+
+            <h2>Алгоритм настройки Принтера</h2>
+            <ol class="step-list">
+                <li><strong>Подключение:</strong> Включи принтер в розетку (напрямую, без дохлых удлинителей) и подключи к ПК по USB-кабелю или через Wi-Fi/LAN (если сетевой).</li>
+                <li><strong>Драйверы и ПО:</strong> Зайди в Параметры->Bluetooth и устройства->Принтеры и сканеры. Нажми «Добавить устройство». Если Windows не подтянула драйвер сама — скачай свежий с официального сайта производителя (HP, Canon, Epson).</li>
+                <li><strong>Проверка связи и печать:</strong> Закинь бумагу в лоток (аккуратно, по направляющим). Распечатай пробную страницу, чтобы проверить цвета и отсутствие полос.</li> 
+                <li><strong>Калибровка (при необходимости):</strong> Если текст двоится или косит — запусти через фирменную утилиту калибровку печатающей головки.</li>
+            </ol> 
+
+            <h2>Настройка Принтера и обслуживание картриджей</h2>
+            <div class="alert alert-warning">
+                <span class="title">Правила работы с тонером и лазерными принтерами:</span>
+                <ul>
+                    <li>Дайте принтеру остыть перед обслуживанием (термоузел сильно нагревается).</li>
+                    <li>Не касайтесь руками зелёного фотобарабана и чипов на картридже.</li>
+                    <li>Если тонер попал на кожу — смывайте строго <strong>ХОЛОДНОЙ водой</strong>.</li>
+                </ul>
+            </div>
+
+            <h2>Эксплуатация внешних накопителей</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Тип накопителя</th>
+                            <th>Что ДЕЛАТЬ</th>
+                            <th>Что НЕ ДЕЛАТЬ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>USB-Флешка</strong></td>
+                            <td>Использовать безопасное извлечение; очищать разъем от пыли.</td>
+                            <td>Не выдергивать во время записи данных.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Внешний HDD</strong></td>
+                            <td>Размещать на устойчивой ровной поверхности.</td>
+                            <td>Не ронять и не подвергать тряске при работе.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Внешний SSD</strong></td>
+                            <td>Следить за температурным режимом при передаче больших объёмов.</td>
+                            <td>Избегать попадания влаги.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ==================== СТРАНИЦА 4: ДИАГНОСТИКА ==================== -->
+        <section id="diagnostics" class="page-section">
+            <h1>Диагностика и Устранение Неисправностей</h1>
+            <h2>Комплексный алгоритм диагностики</h2>
+            <ol class="step-list">
+                <li><strong>Физическая проверка:</strong> Убедитесь в исправности кабелей, розеток и правильности подключения к портам.</li>
+                <li><strong>Проверка в ОС:</strong> Откройте <i>Диспетчер устройств</i> (Win + X). Проверьте наличие восклицательных знаков (сбой драйверов).</li>
+                <li><strong>Тест на другом ПК:</strong> Исключите сбой системы. Если девайс не работает на другом ПК — проблема аппаратная.</li>
+                <li><strong>Программный/Аппаратный ремонт:</strong> Обновите драйверы или выполните чистку/ремонт железа.</li>
+            </ol>
+
+            <h2>Алгоритм диагностики Накопителя HDD / SSD</h2>
+            <ol class="step-list">
+                <li><strong>Физика подключения:</strong> Проверьте плотность SATA-кабеля и питания.</li>
+                <li><strong>Видимость в ОС:</strong> Нажмите <i>Win + X → Управление дисками</i>. Проверьте инициализацию диска.</li>
+                <li><strong>Здоровье (S.M.A.R.T.):</strong> Запустите <code>CrystalDiskInfo</code>. Оцените статус («Хорошо», «Тревога», «Плохо»).</li>
+                <li><strong>Тест поверхности и скорости:</strong> Проверьте диск на Bad Blocks (Victoria / HDDScan) и прогоните бенчмарк (CrystalDiskMark).</li>
+            </ol>
+
+            <h2>Алгоритм диагностики Клавиатуры и Мыши</h2>
+            <ol class="step-list">
+                <li><strong>Физика:</strong> Переткните шнур в другой USB-порт на задней панели. Для беспроводных — замените батарейки и ресивер.</li>
+                <li><strong>Диспетчер устройств:</strong> Проверьте наличие жёлтых восклицательных знаков, переустановите драйверы.</li>
+                <li><strong>Тест на другом ПК:</strong> Подключите девайс к другому компьютеру, чтобы исключить поломку самого устройства.</li>
+                <li><strong>Экспресс-тест:</strong> Воспользуйтесь сайтами вроде Key-Test или Mousescan для проверки кнопок и сенсора.</li>
+            </ol>
+
+            <h2>Таблица неисправностей Аудиоустройств</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Устройство</th>
+                            <th>Типовая неисправность</th>
+                            <th>Основные причины</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Микрофон</td>
+                            <td>• Нет звука / тихий звук<br>• Посторонние шумы (треск, фон)</td>
+                            <td>Неверное устройство ввода в ОС, выкручена громкость в ноль, проблемы с разъемом или наводки от БП.</td>
+                        </tr>
+                        <tr>
+                            <td>Колонки</td>
+                            <td>• Полная тишина<br>• Хрип на высокой громкости</td>
+                            <td>Нет питания (выключены из розетки), не до конца вставлен AUX/USB, перегрузка динамика или порван подвес.</td>
+                        </tr>
+                        <tr>
+                            <td>Гарнитура</td>
+                            <td>• Звук идет в одно ухо<br>• Отваливается микрофон</td>
+                            <td>Переломан провод у штекера, окислился контакт, сбой драйверов или включен mute на пульте.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Типовые неисправности мониторов</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Проблема</th>
+                            <th>Признаки</th>
+                            <th>Вероятные причины</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Нет изображения</td>
+                            <td>Индикатор горит, экран чёрный</td>
+                            <td>Отошёл кабель, неисправна видеокарта или подсветка.</td>
+                        </tr>
+                        <tr>
+                            <td>Гаснет через секунды</td>
+                            <td>Изображение появляется и тухнет</td>
+                            <td>Сбой БП, износ ламп/светодиодов подсветки.</td>
+                        </tr>
+                        <tr>
+                            <td>Полосы / Искажения</td>
+                            <td>Артефакты на экране</td>
+                            <td>Повреждение шлейфа, матрицы или отвал видеочипа.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Проблема с Веб-камерой</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Неисправность</th>
+                            <th>Решение</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Чёрный экран в приложении</td>
+                            <td>Проверьте, не занята ли камера другой программой (Zoom, Discord) и разрешите доступ в конфиденциальности Windows.</td>
+                        </tr>
+                        <tr>
+                            <td>Изображение зависает / лагает</td>
+                            <td>Подключите напрямую к USB-порту материнской платы на задней панели ПК.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ==================== СТРАНИЦА 5: ТБ И ЭРГОНОМИКА ==================== -->
+        <section id="safety" class="page-section">
+            <h1>Техника Безопасности и Эргономика</h1>
+            <h2>Правильная организация рабочего места</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>Монитор</h3>
+                    <p>Дистанция: 60–70 см от глаз. Верхний край экрана — на уровне глаз. Освещение — сбоку, без бликов.</p>
+                </div>
+                <div class="card">
+                    <h3>Осанка</h3>
+                    <p>Спина прижата к спинке кресла. Предплечья лежат на столе (минимум 30 см перед клавой). Угол в коленях — 90°.</p>
+                </div>
+                <div class="card">
+                    <h3>Перерывы</h3>
+                    <p>Отлипайте от экрана каждый час на 10 минут для разминки глаз и шеи.</p>
+                </div>
+            </div>
+
+            <h2>Чрезвычайные ситуации и электробезопасность</h2>
+            <div class="alert alert-danger">
+                <span class="title">Действия при искрении, дыме или возгорании:</span>
+                <ol>
+                    <li>Немедленно обесточьте устройство (выдерните вилку из розетки за пластиковый корпус сухими руками).</li>
+                    <li><strong>КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНО</strong> тушить водой устройство под напряжением!</li>
+                    <li>Используйте только порошковый или углекислотный огнетушитель.</li>
+                    <li>Не включайте повреждённую технику повторно до осмотра специалистом.</li>
+                </ol>
+            </div>
+
+            <h2>Очистка системных дисков и папок Windows</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Папка / Элемент</th>
+                            <th>Назначение</th>
+                            <th>Почему можно очищать</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>C:\Windows\Temp</code></td>
+                            <td>Хранение временных файлов ОС и программ.</td>
+                            <td>После завершения работы программы файлы теряют актуальность.</td>
+                        </tr>
+                        <tr>
+                            <td><code>C:\Windows.old</code></td>
+                            <td>Резервная копия предыдущей версии Windows.</td>
+                            <td>Занимает десятки гигабайт; не нужна при стабильной работе системы.</td>
+                        </tr>
+                        <tr>
+                            <td><code>Корзина</code></td>
+                            <td>Временное хранилище удаленных файлов.</td>
+                            <td>Освобождение места на диске после окончательного удаления.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; Нафига ты это читаешь? Брысь отсюда, иди читай то что сверху</p>
+        <p style="margin-top:0.6rem; font-size:0.85rem;">
+            <a href="https://www.youtube.com/results?search_query=Pillar+Men+theme+JoJo" target="_blank" rel="noopener noreferrer" style="color:#a78bfa;">🗿 Пиллармены</a> ·
+            <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noopener noreferrer" style="color:#a78bfa;">🎤 Рикролл</a> ·
+            <a href="https://youtu.be/2l0RMGid6vo" target="_blank" rel="noopener noreferrer" style="color:#a78bfa;">NANO MACHINE, SON!!!!</a>
+        </p>
+    </footer>
+
+    <script>
+        function switchTab(tabId, el) {
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(section => section.classList.remove('active'));
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            if (el) {
+                el.classList.add('active');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

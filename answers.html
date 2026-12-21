@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Полная База Заданий и Ответов — HW & OS DB</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #38bdf8;
+            --accent-hover: #0284c7;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --danger-color: #ef4444;
+            --warning-color: #f59e0b;
+            --success-color: #10b981;
+            --font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background-color: var(--bg-color); color: var(--text-main); font-family: var(--font-family); line-height: 1.6; display: flex; flex-direction: column; min-height: 100vh; }
+        header { background-color: rgba(15, 23, 42, 0.9); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border-color); padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.4rem; font-weight: 700; color: var(--success-color); text-transform: uppercase; letter-spacing: 1px; }
+        nav { display: flex; gap: 8px; flex-wrap: wrap; }
+        .nav-btn, .ext-btn { background: transparent; border: 1px solid transparent; color: var(--text-muted); padding: 0.6rem 1rem; border-radius: 8px; cursor: pointer; font-size: 0.9rem; font-weight: 600; text-decoration: none; transition: all 0.3s ease; display: inline-flex; align-items: center; }
+        .nav-btn:hover, .ext-btn:hover { color: var(--text-main); background-color: rgba(255, 255, 255, 0.05); }
+        .nav-btn.active { color: var(--success-color); border-color: var(--success-color); background-color: rgba(16, 185, 129, 0.1); }
+        .ext-btn.main-btn { border-color: var(--accent-color); color: var(--accent-color); }
+        .ext-btn.main-btn:hover { background-color: rgba(56, 189, 248, 0.15); }
+        .ext-btn.buffer-btn { border-color: var(--warning-color); color: var(--warning-color); }
+        .ext-btn.buffer-btn:hover { background-color: rgba(245, 158, 11, 0.15); }
+        .ext-btn.blender-btn { border-color: #fb923c; color: #fb923c; }
+        .ext-btn.blender-btn:hover { background-color: rgba(251, 146, 60, 0.15); }
+        .ext-btn.figma-btn { border-color: #a78bfa; color: #a78bfa; }
+        .ext-btn.figma-btn:hover { background-color: rgba(167, 139, 250, 0.15); }
+        main { flex: 1; max-width: 1200px; width: 100%; margin: 2rem auto; padding: 0 1.5rem; }
+        .page-section { display: none; animation: fadeIn 0.4s ease-in-out; }
+        .page-section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        h1 { font-size: 2.2rem; margin-bottom: 1rem; color: var(--success-color); }
+        h2 { font-size: 1.4rem; margin: 1.5rem 0 1rem; color: var(--text-main); border-bottom: 2px solid var(--border-color); padding-bottom: 0.4rem; }
+        h3 { font-size: 1.15rem; margin-bottom: 0.5rem; color: var(--accent-color); }
+        p { margin-bottom: 1rem; color: var(--text-muted); }
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+        .card { background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; transition: transform 0.2s ease, border-color 0.2s ease; }
+        .card:hover { transform: translateY(-4px); border-color: var(--success-color); }
+        .table-container { overflow-x: auto; margin-bottom: 2rem; border-radius: 8px; border: 1px solid var(--border-color); }
+        table { width: 100%; border-collapse: collapse; background-color: var(--card-bg); text-align: left; }
+        th, td { padding: 0.85rem 1rem; border-bottom: 1px solid var(--border-color); font-size: 0.93rem; }
+        th { background-color: rgba(0, 0, 0, 0.2); color: var(--success-color); font-weight: 600; }
+        tr:last-child td { border-bottom: none; }
+        .step-list { list-style: none; counter-reset: step-counter; margin-bottom: 2rem; }
+        .step-list li { counter-increment: step-counter; position: relative; padding: 1rem 1rem 1rem 3.5rem; margin-bottom: 1rem; background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; }
+        .step-list li::before { content: counter(step-counter); position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); background-color: var(--success-color); color: var(--bg-color); font-weight: bold; width: 1.8rem; height: 1.8rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .alert { padding: 1rem 1.2rem; border-radius: 8px; margin-bottom: 1rem; border-left: 4px solid; background-color: var(--card-bg); }
+        .alert-danger { border-color: var(--danger-color); }
+        .alert-warning { border-color: var(--warning-color); }
+        .alert-success { border-color: var(--success-color); }
+        .alert .title { font-weight: bold; display: block; margin-bottom: 0.3rem; }
+        code { background: rgba(0,0,0,0.3); padding: 0.2rem 0.4rem; border-radius: 4px; color: var(--accent-color); font-family: monospace; }
+        footer { background-color: #090d16; border-top: 1px solid var(--border-color); padding: 1.5rem; text-align: center; color: var(--text-muted); font-size: 0.9rem; margin-top: auto; }
+        @media (max-width: 768px) { header { flex-direction: column; gap: 1rem; } nav { flex-wrap: wrap; justify-content: center; } }
+            .ext-btn.home-btn { border-color: #f472b6; color: #f472b6; }
+        .ext-btn.home-btn:hover { background-color: rgba(244, 114, 182, 0.15); }
+</style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">База Заданий</div>
+        <nav>
+            <button class="nav-btn active" onclick="switchTab('block02', this)">ОС & Разметка</button>
+            <button class="nav-btn" onclick="switchTab('block03', this)">Софт & АВ</button>
+            <button class="nav-btn" onclick="switchTab('block04', this)">Безопасность</button>
+            <button class="nav-btn" onclick="switchTab('block05', this)">Сборки & Диагностика</button>
+            <a href="index.html" class="ext-btn home-btn">🏠 Главная</a>
+            <a href="buffer.html" class="ext-btn buffer-btn">🗂 Разделы</a>
+            <a href="оладушки.кз.html" class="ext-btn main-btn">🥞 оладушки.кз</a>
+            <a href="blender.html" class="ext-btn blender-btn">🎨 Бльеньдьерь</a>
+            <a href="figma.html" class="ext-btn figma-btn">✏️ Figma</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="block02" class="page-section active">
+            <h1>Практические задания — ОС и разметка</h1>
+
+            <h2>   — Сравнение операционных систем</h2>
+            <div class="table-container">
+                <table>
+                    <thead><tr><th>ОС</th><th>Плюсы</th><th>Минусы</th><th>Основная сфера применения</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Windows (Microsoft)</strong></td><td>Огромная библиотека игр, легкий софт, максимальная совместимость с железом.</td><td>Платная лицензия, уязвимость к вирусам, слежка за пользователем.</td><td>Дом, игры, офис, киберспорт.</td></tr>
+                        <tr><td><strong>Linux (Ubuntu, Mint и др.)</strong></td><td>Бесплатная, открытый код, высокая безопасность, отличный выбор для слабых ПК.</td><td>Сложность для новичков, часть игрового античит-софта не пашет.</td><td>Серверы, программирование, энтузиасты, слабые ПК.</td></tr>
+                        <tr><td><strong>macOS (Apple)</strong></td><td>Энергоэффективность, оптимизация под железо, стабильность, экосистема Apple.</td><td>Работает только на фирменных ПК/ноутах (Mac), закрытая экосистема.</td><td>Дизайн, монтаж видео, музыка, работа «на ходу».</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>  — ОС (Операционная система)</h2>
+            <div class="card-grid">
+                <div class="card"><h3>Управление процессором</h3><p>Планировщик задач, распределение ядер</p></div>
+                <div class="card"><h3>Управление памятью</h3><p>Оперативная память, файлы подкачки</p></div>
+                <div class="card"><h3>Работа с файловой системой</h3><p>Чтение, запись, каталоги дисков</p></div>
+                <div class="card"><h3>Драйверы и периферия</h3><p>Связь с мышей, принтером, монитором</p></div>
+                <div class="card"><h3>Интерфейс пользователя</h3><p>Графическая оболочка GUI или командная строка CLI</p></div>
+            </div>
+
+            <h2> — Требования ОС</h2>
+            <div class="table-container">
+                <table>
+                    <thead><tr><th>ОС</th><th>Процессор</th><th>Оперативная память (RAM)</th><th>Накопитель (SSD/HDD)</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Windows 11</strong></td><td>2 ядра, от 1 ГГц (с поддержкой TPM 2.0 и Secure Boot)</td><td>От 4 ГБ</td><td>От 64 ГБ свободного места</td></tr>
+                        <tr><td><strong>Ubuntu Linux 24.04</strong></td><td>2 ядра, от 2 ГГц</td><td>От 4 ГБ</td><td>От 25 ГБ свободного места</td></tr>
+                        <tr><td><strong>macOS Sonoma / Sequoia</strong></td><td>Apple Silicon (M1/M2/M3/M4) или Intel Core 8-го поколения</td><td>От 8 ГБ</td><td>От 15–20 ГБ свободного места</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2> — Алгоритм подготовки ПК к установке ОС</h2>
+            <ol class="step-list">
+                <li><strong>Сохранение данных (Бекап):</strong> Скинь все важные файлы с системного диска на флешку, внешний диск или в облако (при чистой установке диск будет отформатирован).</li>
+                <li><strong>Создание загрузочной флешки:</strong> Подготовь чистую флешку объемом от 8 ГБ и запиши туда дистрибутив ОС.</li>
+                <li><strong>Проверка настроек BIOS/UEFI:</strong> Убедись, что включен режим UEFI и отключен устаревший CSM (если ставишь Windows 11).</li>
+                <li><strong>Выбор приоритета загрузки:</strong> В BIOS выставь загрузку с USB-накопителя (First Boot Device — USB).</li>
+                <li><strong>Подготовка питания:</strong> Подключи ноутбук к розетке (чтобы он не вырубился посреди процесса), а стационарный ПК — через исправный сетевой фильтр.</li>
+            </ol>
+
+            <h2> — Способы установки ОС</h2>
+            <div class="table-container">
+                <table>
+                    <thead><tr><th>Способ</th><th>Особенности</th><th>Плюсы / Минусы</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Чистая установка (с флешки)</strong></td><td>Полное форматирование диска и установка с нуля.</td><td>🟢 Самый чистый вариант без старых багов и мусора. 🔴 Удаляются все программы и файлы.</td></tr>
+                        <tr><td><strong>Обновление поверх старой ОС</strong></td><td>Установка новой версии поверх текущей (через запущенную систему).</td><td>🟢 Сохраняются файлы, настройки и прог. 🔴 Часто тянет за собой старые системные ошибки.</td></tr>
+                        <tr><td><strong>Установка из сети (PXE / NetBoot)</strong></td><td>Загрузка образа ОС по локальной сети с сервера.</td><td>🟢 Идеально для корпоративных сетей и сотен ПК. 🔴 Требует сложной настройки серверного оборудования.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2> — Инструкция по созданию загрузочного USB-накопителя</h2>
+            <ol class="step-list">
+                <li>Вставь пустую флешку (от 8 ГБ) в компьютер (внимание: все данные с неё удалятся!).</li>
+                <li>Скачай официальную утилиту (например, Media Creation Tool для Windows) или образ нужной ОС (ISO-файл) и программу Rufus.</li>
+                <li>Запусти Rufus, в поле «Устройство» выбери свою флешку.</li>
+                <li>В поле «Метод загрузки» нажми «Выбрать» и укажи скачанный ISO-образ ОС.</li>
+                <li>Выбери схему разделов GPT (для современных UEFI-систем).</li>
+                <li>Нажми кнопку «Старт», подтверди удаление данных и дождись окончания записи.</li>
+            </ol>
+
+            <h2> — Основные параметры BIOS и UEFI при установке ОС</h2>
+            <div class="card-grid">
+                <div class="card"><h3>Boot Mode (UEFI / CSM)</h3><p>Режим загрузки. Для современных ОС выбирается строго UEFI.</p></div>
+                <div class="card"><h3>Secure Boot</h3><p>Проверка цифровых подписей загрузчика. Для Windows 11 обязателен Enabled, для многих дистрибутивов Linux можно отключить (Disabled), если возникают проблемы с драйверами.</p></div>
+                <div class="card"><h3>TPM 2.0 / PTT</h3><p>Криптографический модуль безопасности. Строго обязателен для установки Windows 11.</p></div>
+                <div class="card"><h3>SATA Mode (AHCI / RAID)</h3><p>Режим работы накопителей. Для стабильной работы SSD/HDD должен стоять в режиме AHCI.</p></div>
+                <div class="card"><h3>Boot Priority / Boot Order</h3><p>Очередь загрузки (первым устройством выставляется USB-Flash).</p></div>
+            </div>
+
+            <h2> — Схема возможной структуры разделов системного накопителя (UEFI/GPT)</h2>
+            <div class="alert alert-success">
+                <span class="title">Накопитель (SSD / HDD) — GPT:</span>
+                <ul>
+                    <li><strong>Раздел 1:</strong> EFI System Partition (ESP) ~ 100–500 МБ (Формат FAT32) — содержит загрузчик ОС</li>
+                    <li><strong>Раздел 2:</strong> Microsoft Reserved (MSR) ~ 16 МБ (Служебный раздел Windows, скрыт)</li>
+                    <li><strong>Раздел 3:</strong> Основной системный раздел (C:) — остальной объем (Формат NTFS) — система, программы, игры</li>
+                    <li><strong>Раздел 4:</strong> Раздел восстановления (Recovery) ~ 1–3 ГБ (Для отката и починки ОС)</li>
+                </ul>
+            </div>
+
+            <h2> — Файловые системы</h2>
+            <div class="table-container">
+                <table>
+                    <thead><tr><th>Файловая система</th><th>Макс. размер файла</th><th>Совместимость</th><th>Особенности</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>NTFS</strong></td><td>16 ТБ</td><td>Windows (полная), macOS (только чтение без стороннего софта), Linux (чтение/запись).</td><td>Стандарт для Windows, есть поддержка прав доступа и шифрования.</td></tr>
+                        <tr><td><strong>FAT32</strong></td><td>4 ГБ</td><td>Практически все ОС и устройства (телевизоры, приставки).</td><td>Устаревшая, не поддерживает файлы больше 4 ГБ. Используется для флешек-загрузчиков.</td></tr>
+                        <tr><td><strong>exFAT</strong></td><td>16 ЭБ</td><td>Windows, macOS, современные ТВ и смартфоны.</td><td>Отличный преемник FAT32 для флешек и внешних дисков без ограничения в 4 ГБ.</td></tr>
+                        <tr><td><strong>ext4</strong></td><td>16 ТБ</td><td>Linux (основная), Windows (только через сторонние утилиты).</td><td>Стандарт для Linux-систем: высокая скорость, надежность, защита от фрагментации.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2> — Пошаговый алгоритм установки операционной системы Windows</h2>
+            <ol class="step-list">
+                <li>Перезагрузи ПК, зайди в BIOS/Boot Menu и выгрузись с созданной установочной USB-флешки.</li>
+                <li>Выбери язык, формат времени и раскладку клавиатуры, нажми «Установить».</li>
+                <li>Введи ключ продукта (можно пропустить, выбрав «У меня нет ключа») и выбери редакцию (например, Windows 11 Pro).</li>
+                <li>Прими лицензионное соглашение и выбери тип установки: «Выборочная: только установка Windows» (чистая установка).</li>
+                <li>Выбери системный диск (или удали старые разделы, создав новый под разметку), выбери его и нажми «Далее».</li>
+                <li>Дождись копирования файлов и автоматической перезагрузки ПК (не забудь вытащить флешку после первой перезагрузки!).</li>
+                <li>Пройди первичную настройку: выбери регион, настрой учетную запись Microsoft/локальную учетку и параметры конфиденциальности.</li>
+            </ol>
+
+            <h2>   — Ubuntu vs Linux Mint</h2>
+            <div class="table-container">
+                <table>
+                    <thead><tr><th>Параметр</th><th>Ubuntu</th><th>Linux Mint</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Базовый дистрибутив</strong></td><td>Основан на Debian / Canonical.</td><td>Основан на Ubuntu (и Debian).</td></tr>
+                        <tr><td><strong>Целевая аудитория</strong></td><td>Новички, разработчики, серверы, корпоративный сектор.</td><td>Пользователи, переходящие с Windows (максимально привычный интерфейс).</td></tr>
+                        <tr><td><strong>Рабочий стол (Оболочка)</strong></td><td>GNOME (по умолчанию, современный и минималистичный).</td><td>Cinnamon (похож на классический интерфейс Windows с пуском и панелью задач).</td></tr>
+                        <tr><td><strong>Стабильность и ПО</strong></td><td>Огромное сообщество, свежий софт, поддержка большинства разработчиков игр и софта.</td><td>Высокая стабильность, из коробки установлены все кодеки и драйверы мультимедиа.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2> — Последовательность первоначальной настройки установленной ОС</h2>
+            <ol class="step-list">
+                <li><strong>Установка драйверов:</strong> Загрузи и установи драйвер видеокарты, чипсета и сетевой карты (если Windows не подтянула их сама).</li>
+                <li><strong>Центр обновления:</strong> Проверь систему на наличие обновлений (Параметры->Центр обновления Windows) и докачай недостающие патчи безопасности.</li>
+                <li><strong>Настройка безопасности:</strong> Убедись, что работает штатный антизащитник (Windows Defender) или поставь сторонний антивирус.</li>
+                <li><strong>Установка базового софта:</strong> Поставь браузер (Chrome/Firefox), архиватор (7-Zip), плееры, офисный пакет и мессенджеры.</li>
+                <li><strong>Персонализация:</strong> Настрой под себя рабочий стол, яркость, звуки и масштабирование экрана.</li>
+            </ol>
+
+            <h2> — Алгоритм создания и настройки учетной записи пользователя</h2>
+            <ol class="step-list">
+                <li>Зайди в Параметры (нажав Win + I)->Учетные записи.</li>
+                <li>Перейди в раздел «Другие пользователи» (или «Семья и другие пользователи») и нажми «Добавить учетную запись для этого пользователя» (в Windows 11 может потребоваться пункт «Добавить пользователя»).</li>
+                <li>Если у человека нет почты Microsoft, выбери «У меня нет данных для входа этого человека»->«Добавить пользователя без учетной записи Microsoft».</li>
+                <li>Введи имя пользователя, задай надежный пароль и заполни подсказки (на случай восстановления).</li>
+                <li>При необходимости измени тип учетной записи (с «Стандартного пользователя» на «Администратора», если это нужно для установки программ).</li>
+            </ol>
+
+            <h2> — Перечень основных драйверов, необходимых после установки ОС</h2>
+            <div class="card-grid">
+                <div class="card"><h3>Драйвер чипсета (Chipset Driver)</h3><p>Обеспечивает корректную работу материнской платы, шины PCI-E и портов USB.</p></div>
+                <div class="card"><h3>Драйвер видеокарты (GPU Driver)</h3><p>Самый критичный драйвер (NVIDIA / AMD / Intel) — отвечает за нормальное разрешение экрана, плавность интерфейса и производительность в играх.</p></div>
+                <div class="card"><h3>Сетевой драйвер (LAN / Wi-Fi / Bluetooth)</h3><p>Нужен для выхода в интернет и беспроводной связи (часто качается заранее на флешку, если ОС не видит сеть «из коробки»).</p></div>
+                <div class="card"><h3>Аудиодрайвер (Audio Driver)</h3><p>Обеспечивает работу динамиков, микрофона и разъемов мини-джек (обычно подтягивается автоматически, но драйверы вроде Realtek дают больше настроек).</p></div>
+                <div class="card"><h3>Драйверы периферии</h3><p>Специфический софт для игровых мышек, клавиатур с подсветкой и МФУ/принтеров.</p></div>
+            </div>
+        </section>
+
+        <section id="block03" class="page-section">
+            <h1>Практические задания — Софт и антивирусы</h1>
+
+            <h2>   — Функции антивирусных программ</h2>
+            <div class="card-grid">
+                <div class="card"><h3>Сканирование</h3><p>Проверка файлов по требованию, по графику или в реальном времени.</p></div>
+                <div class="card"><h3>Эвристика</h3><p>Детект неизвестных угроз по их вредоносному поведению.</p></div>
+                <div class="card"><h3>Веб-защита</h3><p>Блокировка фишинговых сайтов и загрузки заражённых файлов.</p></div>
+                <div class="card"><h3>Файрвол (Сетевой экран)</h3><p>Контроль входящего и исходящего трафика.</p></div>
+                <div class="card"><h3>Карантин</h3><p>Изоляция подозрительных объектов до принятия решения</p></div>
+            </div>
+
+            <h2> — Восстановление глючащего приложения</h2>
+            <ol class="step-list">
+                <li><strong>Рестарт:</strong> Принудительно выруби процесс через Диспетчер задач и открой заново.</li>
+                <li><strong>Очистка кэша:</strong> Удали временные файлы и папки данных приложения.</li>
+                <li><strong>Обновление:</strong> Накати актуальные патчи для программы и операционной системы.</li>
+                <li><strong>Сброс:</strong> Восстанови дефолтное состояние через параметры ОС.</li>
+                <li><strong>Чистая перестановка:</strong> Снеси под корень с чисткой реестра и установи заново.</li>
+            </ol>
+
+            <h2> — Ошибки при установке ПО</h2>
+            <div class="table-container">
+                <table>
+                    <thead><tr><th>Ошибка</th><th>Причина</th><th>Решение</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Несовместимость разрядности</strong></td><td>Попытка поставить 64-bit софт на 32-bit систему.</td><td>Установить дистрибутив нужной разрядности.</td></tr>
+                        <tr><td><strong>Нехватка места</strong></td><td>Забит системный диск C:.</td><td>Почистить мусор, освободить пространство.</td></tr>
+                        <tr><td><strong>Нет прав администратора</strong></td><td>Ограничения учетной записи пользователя.</td><td>Запустить инсталлятор строго от имени администратора.</td></tr>
+                        <tr><td><strong>Отсутствие TPM 2.0 / Secure Boot</strong></td><td>Устаревший BIOS (для Windows 11).</td><td>Включить параметры в UEFI или использовать модифицированный образ.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2> — Подготовка ОС к установке офисного пакета</h2>
+            <ol class="step-list">
+                <li><strong>Проверка ресурсов:</strong> Убедись в наличии свободного места на накопителе и оперативной памяти.</li>
+                <li><strong>Удаление старых версий:</strong> Деинсталлируй старый софт во избежание конфликтов библиотек.</li>
+                <li><strong>Обновление ОС:</strong> Установи актуальные патчи и библиотеки (например, Visual C++).</li>
+                <li><strong>Отключение защитников:</strong> Временно притупи сторонний антивирус, если он блокирует распаковку архивов.</li>
+            </ol>
+
+            <h2> — Сравнение просмотрщиков PDF</h2>
+            <div class="table-container">
+                <table>
+                    <thead><tr><th>Программа</th><th>Скорость</th><th>Функционал</th><th>Особенности</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Microsoft Edge</strong></td><td>Высокая</td><td>Просмотр, аннотации, подписи, базовый поиск.</td><td>Встроена в Windows по умолчанию, ставить ничего не нужно.</td></tr>
+                        <tr><td><strong>Adobe Acrobat Reader</strong></td><td>Средняя</td><td>Просмотр, комментарии, подписи.</td><td>Официальный стандарт, тяжеловесен.</td></tr>
+                        <tr><td><strong>Foxit PDF Reader</strong></td><td>Высокая</td><td>Редактирование, конвертация, защита.</td><td>Быстрая и сбалансированная альтернатива.</td></tr>
+                        <tr><td><strong>Sumatra PDF</strong></td><td>Молниеносная</td><td>Только просмотр.</td><td>Ультралегкая читалка без лишнего хлама.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2> — Программы для видеоконференций</h2>
+            <div class="table-container">
+                <table>
+                    <thead><tr><th>Программа</th><th>Лимит бесплатной сессии</th><th>Главные плюсы</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Zoom</strong></td><td>40 минут (для групп)</td><td>Стабильная связь, простое подключение по ссылке.</td></tr>
+                        <tr><td><strong>Microsoft Teams</strong></td><td>Без жестких лимитов</td><td>Интеграция с корпоративной средой и Office.</td></tr>
+                        <tr><td><strong>Google Meet</strong></td><td>60 минут</td><td>Работа прямо в браузере без установки клиентов.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2> — Программы для работы с аудио и видео</h2>
+            <div class="card-grid">
+                <div class="card"><h3>Видеомонтаж</h3><p>DaVinci Resolve, Adobe Premiere Pro, CapCut.</p></div>
+                <div class="card"><h3>Звук</h3><p>Audacity, Adobe Audition.</p></div>
+                <div class="card"><h3>Медиаплееры</h3><p>VLC media player, PotPlayer.</p></div>
+            </div>
+
+            <h2> — Программы для резервного копирования</h2>
+            <div class="card-grid">
+                <div class="card"><h3>Acronis Cyber Protect</h3><p>Создание точных образов дисков для восстановления системы.</p></div>
+                <div class="card"><h3>AOMEI Backupper</h3><p>Удобный софт для бэкапа файлов и разделов.</p></div>
+                <div class="card"><h3>История файлов</h3><p>Встроенный инструмент резервного копирования в Windows.</p></div>
+            </div>
+
+            <h2> — Установка и проверка Microsoft Office</h2>
+            <ol class="step-list">
+                <li>Запусти инсталлятор пакета с правами администратора.</li>
+                <li>Отметь нужные компоненты (Word, Excel и т.д.).</li>
+                <li>Дождись завершения установки и задействуй лицензионный ключ.</li>
+                <li><strong>Проверка:</strong> Создай тестовый документ, проверь ввод текста, сохранение и отправку на печать.</li>
+            </ol>
+
+            <h2> — Защита ПК от вредоносного ПО</h2>
+            <ol class="step-list">
+                <li>Активный антивирус (мониторинг в реальном времени)</li>
+                <li>Сетевой экран / Брандмауэр (фильтрация трафика)</li>
+                <li>Регулярные обновления ОС (закрытие уязвимостей)</li>
+                <li>Резервные копии (защита от шифровальщиков)</li>
+                <li>Базовая цифровая гигиена (игнорирование левых ссылок)</li>
+            </ol>
+
+            <h2>   — Сравнение антивирусов (Windows Defender vs Kaspersky)</h2>
+            <div class="table-container">
+                <table>
+                    <thead><tr><th>Антивирус</th><th>Характеристики и особенности</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Windows Defender</strong></td><td>Бесплатен, встроен в ОС, минимально нагружает железо, достаточен для базовой безопасности.</td></tr>
+                        <tr><td><strong>Kaspersky</strong></td><td>Расширенный поведенческий анализ, защита платежей, более мощная глубокая проверка, но платный и требовательнее к ресурсам.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2> — Установка антивируса и проверка запуска</h2>
+            <ol class="step-list">
+                <li>Снеси старый сторонний защитник во избежание конфликтов драйверов.</li>
+                <li>Скачай свежий дистрибутив с официального сайта разработчика.</li>
+                <li>Выполни установку и перезагрузи ПК по требованию.</li>
+                <li><strong>Проверка:</strong> Значок в трее активен, базы актуальны, статус защиты — «Включено», проведено быстрое сканирование.</li>
+            </ol>
+
+            <h2> — Параметры настройки антивируса</h2>
+            <div class="card-grid">
+                <div class="card"><h3>Режимы сканирования</h3><p>Настройка проверки по расписанию и в реальном времени.</p></div>
+                <div class="card"><h3>Исключения</h3><p>Список доверенных папок, которые антивирус пропускает.</p></div>
+                <div class="card"><h3>Реакция на угрозы</h3><p>Автоматическое лечение, удаление или изоляция в карантин.</p></div>
+                <div class="card"><h3>Веб-контроль</h3><p>Блокировка фишинговых сайтов и опасных скриптов в браузере.</p></div>
+            </div>
+        </section>
+
+        <section id="block04" class="page-section">
+            <h1>Практические задания — Безопасность и резервное копирование</h1>
+
+            <h2>   — Сравнение ПО по критериям</h2>
+            <div class="table-container">
+                <table>
+                    <thead><tr><th>Критерий</th><th>Лицензионное ПО</th><th>Нелицензионное ПО (Пиратское)</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Безопасность</strong></td><td>Чистый дистрибутив, проверенный разработчиком.</td><td>Риск подхватить трояны, майнеры, бэкдоры через кряки.</td></tr>
+                        <tr><td><strong>Обновления</strong></td><td>Автоматические патчи безопасности и новые функции.</td><td>Отсутствуют или ломаются при очередном апдейте ОС.</td></tr>
+                        <tr><td><strong>Техподдержка</strong></td><td>Официальная помощь вендора при сбоях.</td><td>Отсутствует («сам дурак», если всё упало).</td></tr>
+                        <tr><td><strong>Юридический статус</strong></td><td>Полностью легально, без рисков штрафов и судов.</td><td>Нарушение авторских прав (административная/уголовная ответственность).</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2> — Алгоритм установки и активации лицензионного ПО</h2>
+            <ol class="step-list">
+                <li>Скачать дистрибутив строго с официального сайта разработчика.</li>
+                <li>Запустить инсталлятор с правами администратора.</li>
+                <li>Пройти мастер установки (проверить путь, снять галочки с навязываемого софт-мусора).</li>
+                <li>Ввести официальный лицензионный ключ или авторизоваться через учетную запись вендора.</li>
+                <li>Проверить статус активации в настройках программы.</li>
+            </ol>
+
+            <h2> — Алгоритм установки и активации нелицензионного ПО</h2>
+            <ol class="step-list">
+                <li>Загрузить взломанный дистрибутив с сомнительных трекеров (повышенный риск заражения).</li>
+                <li>Отключить штатный защитник Windows и антивирус (иначе они удалят «таблетку»).</li>
+                <li>Установить приложение, используя сторонние патчи, генераторы ключей или KMS-эмуляторы.</li>
+                <li>Добавить рабочий каталог программы в исключения антивируса.</li>
+                <li>Получить нестабильную систему, дыры в безопасности и фоновые майнеры в подарок.</li>
+            </ol>
+
+            <h2> — Причины регулярного обновления лицензионного ПО</h2>
+            <div class="card-grid">
+                <div class="card"><h3>1. Безопасность</h3><p>Закрытие критических уязвимостей безопасности (защита от эксплойтов нулевого дня).</p></div>
+                <div class="card"><h3>2. Стабильность</h3><p>Повышение стабильности работы и устранение утечек памяти.</p></div>
+                <div class="card"><h3>3. Оптимизация</h3><p>Оптимизация производительности под новое железо.</p></div>
+                <div class="card"><h3>4. Совместимость</h3><p>Добавление актуальных функций и улучшение совместимости с форматами.</p></div>
+            </div>
+
+            <h2> — Классификация угроз информационной безопасности</h2>
+            <div class="card-grid">
+                <div class="card"><h3>Вредоносное ПО</h3><p>Вирусы, черви, трояны, программы-вымогатели (ransomware), шпионский софт.</p></div>
+                <div class="card"><h3>Сетевые атаки</h3><p>DDoS, перехват трафика (MitM), брутфорс (перебор паролей).</p></div>
+                <div class="card"><h3>Социальная инженерия</h3><p>Фишинг, вишинг, обман и манипуляции доверием пользователей.</p></div>
+                <div class="card"><h3>Угрозы доступа</h3><p>Утечка учетных данных, инсайдерские сливы, несанкционированный физический доступ.</p></div>
+            </div>
+
+            <h2> — Схема направлений комплексной защиты информации</h2>
+            <div class="alert alert-success">
+                <span class="title">Направления комплексной защиты:</span>
+                <ul>
+                    <li><strong>Физическая защита:</strong> допуск к серверам, ПК, замки, охрана</li>
+                    <li><strong>Техническая защита:</strong> брандмауэры, антивирусы, криптография</li>
+                    <li><strong>Организационная защита:</strong> регламенты, политики доступа, инструкции</li>
+                    <li><strong>Персональная гигиена:</strong> обучение пользователей, культура паролей</li>
+                </ul>
+            </div>
+
+            <h2> — Комплекс мероприятий по защите ПК от вредоносного ПО</h2>
+            <ol class="step-list">
+                <li>Установка проверенного защитного ПО с активным мониторингом.</li>
+                <li>Обязательное включение и настройка системного брандмауэра (файрвола).</li>
+                <li>Своевременное обновление операционной системы и прикладного софта.</li>
+                <li>Отказ от пиратских утилит, кряков и сомнительных вложений в почте.</li>
+                <li>Создание изолированных резервных копий ценных данных.</li>
+            </ol>
+
+            <h2> — Рекомендации по защите учетных записей и персональных данных</h2>
+            <ol class="step-list">
+                <li>Использование уникальных сложных паролей (от 12 символов) для каждого сервиса.</li>
+                <li>Обязательное включение многофакторной аутентификации (MFA).</li>
+                <li>Отказ от ввода конфиденциальных данных на сторонних ресурсах.</li>
+                <li>Использование надежных менеджеров паролей.</li>
+            </ol>
+
+            <h2> — Алгоритм настройки многофакторной аутентификации (MFA)</h2>
+            <ol class="step-list">
+                <li>Открыть настройки безопасности нужного аккаунта (Google, Microsoft, корпоративная учетка).</li>
+                <li>Перейти в раздел «Двухэтапная проверка» или «Многофакторная аутентификация».</li>
+                <li>Установить на смартфон приложение-аутентификатор (например, Google Authenticator или Aegis).</li>
+                <li>Отсканировать QR-код на экране монитора с помощью приложения.</li>
+                <li>Ввести проверочный код из приложения для подтверждения и сохранить резервные коды восстановления.</li>
+            </ol>
+
+            <h2> — План резервного копирования данных (Правило 3-2-1)</h2>
+            <div class="card-grid">
+                <div class="card"><h3>3 копии</h3><p>Оригинал файлов и две резервные копии.</p></div>
+                <div class="card"><h3>2 разных носителя</h3><p>Локальный диск ПК и внешний накопитель/облако.</p></div>
+                <div class="card"><h3>1 копия вне дома/офиса</h3><p>Удаленный сервер или облачное хранилище на случай ЧП.</p></div>
+            </div>
+
+            <h2>   — Сравнение носителей бэкапа</h2>
+            <div class="table-container">
+                <table>
+                    <thead><tr><th>Носитель / Хранилище</th><th>Скорость</th><th>Надежность</th><th>Стоимость</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Внешний HDD / SSD</strong></td><td>Высокая</td><td>Средняя (боится физических повреждений)</td><td>Низкая / Средняя</td></tr>
+                        <tr><td><strong>Сетевое хранилище (NAS)</strong></td><td>Высокая</td><td>Высокая (зеркалирование дисков RAID)</td><td>Средняя / Высокая</td></tr>
+                        <tr><td><strong>Облачное хранилище</strong></td><td>Зависит от интернета</td><td>Максимальная (распределенные дата-центры)</td><td>По подписке (высокая при большом объеме)</td></tr>
+                        <tr><td><strong>USB-флешка</strong></td><td>Низкая</td><td>Низкая (высокий износ ячеек памяти)</td><td>Низкая</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2> — Обзор методов восстановления удаленных и поврежденных данных</h2>
+            <div class="card-grid">
+                <div class="card"><h3>Корзина ОС</h3><p>Базовый и быстрый откат случайно удаленных файлов.</p></div>
+                <div class="card"><h3>Спец. софт (R-Studio, Recuva)</h3><p>Глубокое сканирование секторов диска для поиска потерянных структур.</p></div>
+                <div class="card"><h3>Теневые копии (Previous Versions)</h3><p>Встроенный инструмент Windows для отката версий файлов.</p></div>
+                <div class="card"><h3>Аппаратное восстановление</h3><p>Лабораторные методы восстановления в чистой комнате при механическом отказе накопителя.</p></div>
+            </div>
+
+            <h2 — Алгоритм восстановления ОС (точка восстановления или бэкап)</h2>
+            <ol class="step-list">
+                <li>Открыть Панель управления &rarr; Восстановление (или загрузиться с установочной флешки при крахе системы).</li>
+                <li>Запустить мастер «Восстановление системы».</li>
+                <li>Выбрать актуальную точку восстановления, созданную до появления сбоя.</li>
+                <li>Подтвердить процедуру и дождаться автоматической перезагрузки ПК.</li>
+                <li>Проверить стабильность работы операционной системы.</li>
+            </ol>
+
+            <h2> — Рекомендации по безопасному хранению и синхронизации в облаке</h2>
+            <ol class="step-list">
+                <li>Шифрование конфиденциальных архивов перед отправкой в облако (например, через 7-Zip с надежным паролем).</li>
+                <li>Защита самого облачного аккаунта сложным паролем и MFA.</li>
+                <li>Отключение публичного доступа по прямым ссылкам на личные папки.</li>
+                <li>Регулярная ревизия синхронизируемого контента.</li>
+            </ol>
+
+            <h2> — Алгоритм действий при потере или повреждении данных</h2>
+            <ol class="step-list">
+                <li><strong>Стоп-крак:</strong> Немедленно прекратить запись любых файлов на проблемный носитель.</li>
+                <li><strong>Оценка:</strong> Проверить наличие свежих резервных копий (бэкапов).</li>
+                <li><strong>Восстановление софтом:</strong> Использовать утилиты восстановления при сбоях файловой системы (если нет бэкапа).</li>
+                <li><strong>Аппаратная диагностика:</strong> При физическом треске или поломке диска — обесточить ПК и нести в спецсервис.</li>
+                <li><strong>Анализ:</strong> Выявить причину инцидента и закрыть уязвимость, чтобы ситуация не повторилась.</li>
+            </ol>
+
+            <h2> — Комплексный алгоритм защиты, резервного копирования и восстановления</h2>
+            <ol class="step-list">
+                <li><strong>Защита:</strong> Установка лицензионного софта, актуального защитного ПО и настройка MFA.</li>
+                <li><strong>Резервное копирование:</strong> Организация регулярных бэкапов по схеме 3-2-1.</li>
+                <li><strong>Контроль:</strong> Периодическая проверка целостности архивов и обновление защитных баз.</li>
+                <li><strong>Восстановление:</strong> Четкое следование протоколу восстановления при возникновении аварийных сбоев.</li>
+            </ol>
+        </section>
+
+        <section id="block05" class="page-section">
+            <h1>Практические задания — Сборки и диагностика</h1>
+
+            <h2>   — Диагностика системных параметров (msinfo32 / dxdiag)</h2>
+            <div class="table-container">
+                <table>
+                    <thead><tr><th>Устройство / драйвер / приложение</th><th>Источник информации (Команда)</th><th>Его свойства</th><th>Что означают эти свойства и чем они полезны</th><th>Возможные поломки и их исправления</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Процессор (CPU)</strong></td><td>msinfo32 / dxdiag</td><td>Intel Core i3-12100 (4 ядра, 8 потоков, 3.3 ГГц)</td><td>Главный вычислительный блок. Обрабатывает инструкции ОС и программ.</td><td>Перегрев, троттлинг. Замена термопасты, очистка кулера.</td></tr>
+                        <tr><td><strong>Материнская плата</strong></td><td>msinfo32 / dxdiag</td><td>KINGSPEED H610 (BIOS vI61M4A26)</td><td>Связывает компоненты ПК в единую систему и распределяет питание.</td><td>Сбой BIOS, отказ портов. Замена батарейки CR2032, прошивка BIOS.</td></tr>
+                        <tr><td><strong>ОЗУ (RAM)</strong></td><td>msinfo32 / dxdiag</td><td>16 ГБ DDR4 (доступно 8.71 ГБ)</td><td>Оперативная память для текущих процессов и запущенных программ.</td><td>Ошибки адресации (BSOD). Проверка mdsched, перестановка планок.</td></tr>
+                        <tr><td><strong>Видеокарта (GPU)</strong></td><td>dxdiag</td><td>Intel UHD Graphics 730 (128 МБ VRAM)</td><td>Графическое ядро для вывода изображения на монитор.</td><td>Слёт драйвера, артефакты. Чистая установка драйвера через DDU.</td></tr>
+                        <tr><td><strong>Видеодрайвер</strong></td><td>dxdiag / devmgmt.msc</td><td>Intel Driver v32.0.101.7088</td><td>Управляющий софт для взаимодействия ОС с видеочипом.</td><td>Конфликты программ. Откат/обновление через Диспетчер устройств.</td></tr>
+                        <tr><td><strong>Операционная система</strong></td><td>msinfo32 / dxdiag</td><td>Windows 11 Pro x64 (Сборка 26200)</td><td>Базовая программная среда для работы всех компонентов ПК.</td><td>Повреждение файлов ОС. Запуск восстановления через sfc /scannow.</td></tr>
+                        <tr><td><strong>Сетевой адаптер</strong></td><td>devmgmt.msc</td><td>Ethernet / Wi-Fi контроллер</td><td>Обеспечивает передачу данных и доступ ПК к сети.</td><td>Нет доступа к сети. Переустановка драйверов, netsh winsock reset.</td></tr>
+                        <tr><td><strong>Аудиосистема</strong></td><td>dxdiag / devmgmt.msc</td><td>Realtek / Intel High Definition Audio</td><td>Вывод звукового сигнала на динамики/наушники.</td><td>Пропал звук. Перезапуск службы Windows Audio, обновление драйверов.</td></tr>
+                        <tr><td><strong>Браузер Google Chrome</strong></td><td>Программы и компоненты (appwiz.cpl)</td><td>Версия 156.0.8078.80 (размер 508 МБ)</td><td>Веб-браузер для доступа к сайтам, веб-сервисам и работы в интернете.</td><td>Зависание вкладок, утечка ОЗУ. Очистка кэша, отключение расширений.</td></tr>
+                        <tr><td><strong>Архиватор WinRAR</strong></td><td>Программы и компоненты (appwiz.cpl)</td><td>Версия 7.23 (64-разрядная)</td><td>Утилита сжатия и распаковки архивов форматов RAR, ZIP, 7z.</td><td>Ошибка повреждения архива. Восстановление архива через Alt+R.</td></tr>
+                        <tr><td><strong>Офисный пакет MS Office 2016</strong></td><td>Программы и компоненты (appwiz.cpl)</td><td>Версия 16.0.4266.1001 (Стандартный 2016)</td><td>Набор программ (Word, Excel) для работы с текстами и таблицами.</td><td>Ошибка лицензирования/запуска. Восстановление через Панель управления.</td></tr>
+                        <tr><td><strong>Модуль ЭЦП NCALayer</strong></td><td>Программы и компоненты (appwiz.cpl)</td><td>Версия v1.4 (размер 228 МБ)</td><td>ПО для подписания электронных документов и работы с порталами eGov.</td><td>Модули не грузятся. Перезапуск приложения, обновление Java/сертификатов.</td></tr>
+                        <tr><td><strong>Утилита связи Zoom Workplace</strong></td><td>Программы и компоненты (appwiz.cpl)</td><td>Версия 7.2.1 (48556)</td><td>Приложение для проведения видеоконференций и онлайн-встреч.</td><td>Нет звука/видео. Проверка разрешений микрофона и камеры в Windows.</td></tr>
+                        <tr><td><strong>Блокировщик AdGuard</strong></td><td>Программы и компоненты (appwiz.cpl)</td><td>Версия 8.0.5570.0 (размер 392 МБ)</td><td>Фильтрация трафика, блокировка рекламы и защита от фишинга.</td><td>Блокировка нужных сайтов. Добавление ресурса в исключения.</td></tr>
+                        <tr><td><strong>Visual C++ Redistributable</strong></td><td>Программы и компоненты (appwiz.cpl)</td><td>Версии v14 (x86 / x64)</td><td>Системные библиотеки для запуска программ, написанных на C++.</td><td>Ошибка MSVCP140.dll missing. Переустановка пакета Redistributable.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2> — Итоги проверки периферии</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>Мышка</h3>
+                    <p>минимальный отклик 88мс (это мой максимум по скорости нажатию мыши), дабл кликов нет, все кнопки откликаются ----- <strong>Мышка функционирует отлично</strong></p>
+                </div>
+                <div class="card">
+                    <h3>Клавиатура</h3>
+                    <p>если пытаться то можно нажать 6 клавиш одновременно (это только если на нем играть как на пианино), а так ограничения от 2 – 4 клавиш ----- <strong>Клавиатура работает штатно</strong></p>
+                </div>
+            </div>
+
+            <h2> — Конфигурация сборок и софт</h2>
+            <div class="table-container">
+                <table>
+                    <thead><tr><th>Компонент</th><th>Сборка 1: Студент</th><th>Сборка 2: Бухгалтер</th><th>Сборка 3: Веб-разработчик</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Процессор (CPU)</strong></td><td>AMD Ryzen 5 5600G (6/12, Vega 7)</td><td>Intel Core i3-12100 (4/8, UHD 730)</td><td>AMD Ryzen 7 5700X (8/16)</td></tr>
+                        <tr><td><strong>Кулер</strong></td><td>DeepCool AG300</td><td>Intel Stock (Box)</td><td>Thermalright Peerless Assassin 120 SE</td></tr>
+                        <tr><td><strong>Мат. плата</strong></td><td>ASRock B450M-HDV R4.0</td><td>Gigabyte H610M S2H DDR4</td><td>MSI B550M PRO-VDH WIFI</td></tr>
+                        <tr><td><strong>ОЗУ (RAM)</strong></td><td>16GB (2x8) DDR4 3200MHz G.Skill</td><td>16GB (2x8) DDR4 3200MHz Kingston</td><td>32GB (2x16) DDR4 3600MHz Kingston</td></tr>
+                        <tr><td><strong>Накопители</strong></td><td>Kingston NV2 500GB M.2 NVMe</td><td>Samsung 980 500GB M.2 NVMe</td><td>512GB KC3000 + 1TB Crucial P3 (M.2)</td></tr>
+                        <tr><td><strong>Видеокарта</strong></td><td>Встроенная Vega 7</td><td>Встроенная UHD 730</td><td>MSI GTX 1650 Ventus XS 4G OC</td></tr>
+                        <tr><td><strong>Блок питания</strong></td><td>DeepCool PF450 (450W)</td><td>Chieftec iArena 400W</td><td>Montech GAMMA II 650W (Gold)</td></tr>
+                        <tr><td><strong>Корпус</strong></td><td>PRIME BOX K305</td><td>DEXP Aquilon</td><td>DeepCool CC560 V2</td></tr>
+                        <tr><td><strong>Монитор(ы)</strong></td><td>Xiaomi A24i (23.8", 100Hz)</td><td>LG 24MP400-B (23.8", Eye Care)</td><td>AOC 27" 2K (155Hz) + Philips 24" FHD</td></tr>
+                        <tr><td><strong>Доп. периферия</strong></td><td>Набор A4Tech + Наушники</td><td>Набор Logitech MK270 + МФУ Pantum + ИБП APC 650VA</td><td>Механика Keychron C1 + Logitech G305 + Кронштейн F160</td></tr>
+                        <tr><td><strong>Кабели</strong></td><td>HDMI (в комплекте)</td><td>HDMI + USB Type-B (для МФУ)</td><td>2x DisplayPort 1.4 + Сетевой фильтр</td></tr>
+                        <tr><td><strong>Итого Бюджет</strong></td><td><strong>242 500 ₸</strong></td><td><strong>357 000 ₸</strong></td><td><strong>654 000 ₸</strong></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Зачем именно эти железки и как они связаны</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>Студент</h3>
+                    <p>Графика встроенная (Vega 7), так что обязательно 2-канальная память (2х8 ГБ), иначе видеоядро загнется на базовых частотах. Монитор на 100 Гц - глаза меньше сохнут от рефератов.</p>
+                </div>
+                <div class="card">
+                    <h3>Бухгалтер</h3>
+                    <p>1С любит высокую однопоточную частоту - i3-12100 здесь рвет старые 8-ядерники. ИБП - строго обязателен: отключили свет->1С не сломала базу данных. МФУ идет строго в розетку (ИБП от принтерных токов сгорит).</p>
+                </div>
+                <div class="card">
+                    <h3>Разработчик</h3>
+                    <p>32 ГБ ОЗУ - чтобы Docker не жрал виртуальную память на диске. 8 ядер - под параллельную сборку. Два монитора через DisplayPort втыкаются строго в видеокарту, а не в материнку (иначе картинки не будет).</p>
+                </div>
+            </div>
+
+            <h2>Затычки при сборке и их лечение</h2>
+            <div class="table-container">
+                <table>
+                    <thead><tr><th>Проблема</th><th>Причина</th><th>Лечение</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Черный экран на Ryzen</strong></td><td>BIOS материнки старее процессора.</td><td>Прошить BIOS через флешку (кнопка Flash BIOS на MSI) или взять старый CPU под замену.</td></tr>
+                        <tr><td><strong>SSD не видит Windows</strong></td><td>Включен Intel VMD Controller (Intel 12-gen).</td><td>В BIOS отключить VMD/RAID, переключить SATA/NVMe в AHCI.</td></tr>
+                        <tr><td><strong>Оператива тупит на 2133 МГц</strong></td><td>Включен стандартный профиль JEDEC.</td><td>Зайти в BIOS и врубить XMP / DOCP.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Софт и где его брать</h2>
+            <div class="table-container">
+                <table>
+                    <thead><tr><th>Комп</th><th>ОС</th><th>Главный софт</th><th>Откуда качать</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Студент</strong></td><td>Win 11 Home</td><td>Chrome, LibreOffice, Steam, VLC</td><td>Официальные сайты вендоров</td></tr>
+                        <tr><td><strong>Бухгалтер</strong></td><td>Win 11 Pro</td><td>1С:Предприятие 8.3, NCALayer, MS Office 2021, Acrobat Reader</td><td>pki.gov.kz, portal.1c.ru, MS Store</td></tr>
+                        <tr><td><strong>Разработчик</strong></td><td>Win 11 Pro + Ubuntu (Dual-Boot)</td><td>VS Code, Docker Desktop, Git, Postman</td><td>code.visualstudio.com, docker.com</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Пошаговые алгоритмы установки софта</h2>
+            <div class="step-list">
+                <li>
+                    <strong>Установка Windows 11:</strong><br>
+                    • Накатываешь ISO через Media Creation Tool на флешку 8 ГБ+.<br>
+                    • Втыкаешь в ПК, при старте жмешь F12 / F11 (Boot Menu).<br>
+                    • Выбираешь флешку -> «У меня нет ключа» -> Редакция (Home/Pro).<br>
+                    • Удаляешь все разделы на SSD, жмешь «Далее» в неразмеченную область.
+                </li>
+                <li>
+                    <strong>Установка NCALayer (Бухгалтер):</strong><br>
+                    • Тянешь инсталлятор с pki.gov.kz.<br>
+                    • Запускаешь NCALayerInst.exe от админа.<br>
+                    • Прокликиваешь «Далее». В трее после запуска ставишь «Модуль КНП».
+                </li>
+                <li>
+                    <strong>Установка 1С:Предприятие (Бухгалтер):</strong><br>
+                    • Монтируешь образ/флешку 1С -> setup.exe.<br>
+                    • Штампуешь «Далее» по дефолтным папкам.<br>
+                    • Драйвер защиты HASP ставишь, только если в ПК вткнут физический USB-ключ (флешка-лицензия).
+                </li>
+                <li>
+                    <strong>Установка Docker + VS Code (Разработчик):</strong><br>
+                    • Ставишь VS Code (code.visualstudio.com), тыкаешь галочку «Добавить в PATH».<br>
+                    • Качаешь Docker Desktop (docker.com), при установке чекбокс «WSL 2 instead of Hyper-V» не снимаешь.<br>
+                    • Ребутаешь ПК. В консоли PowerShell (от админа) прописываешь: <code>wsl --install</code> -> еще один ребут.
+                </li>
+            </div>
+
+            <h2>3.зад — Чек-лист шагов для создания и настройки ВМ (Ubuntu в VirtualBox)</h2>
+            <ol class="step-list">
+                <li><strong>Шаг 1: Скачивание дистрибутивов:</strong> Зайди на официальный сайт VirtualBox и скачай инсталлятор. Зайди на ubuntu.com и скачай ISO-образ Ubuntu Desktop (LTS).</li>
+                <li><strong>Шаг 2: Создание виртуальной машины в VirtualBox:</strong> Открой VirtualBox, нажми кнопку «Создать» (Create). Укажи имя машины (например, Ubuntu_24), выбери папку и укажи путь к скачанному .iso образу. Отметь галочку «Пропустить автоматическую установку» (Skip Unattended Installation), чтобы пройти все шаги вручную.</li>
+                <li><strong>Шаг 3: Выделение ресурсов (ОЗУ и CPU):</strong> Задай объем оперативной памяти: минимум 4096 МБ (4 ГБ). Выдели количество ядер процессора: минимум 2 ядра (в зеленой зоне).</li>
+                <li><strong>Шаг 4: Создание виртуального жесткого диска:</strong> Выбери «Создать новый виртуальный жесткий диск». Задай размер диска: минимум 25–30 ГБ. Нажми «Готово».</li>
+                <li><strong>Шаг 5: Запуск ВМ и первый экран установки:</strong> Выдели созданную ВМ в списке слева и нажми кнопку «Запустить» (Start). В появившемся меню GRUB выбери пункт «Try or Install Ubuntu» и нажми Enter.</li>
+                <li><strong>Шаг 6: Выбор языка и типа установки:</strong> Выбери язык установки (Русский/English) и нажми «Установить Ubuntu». Выбери раскладку клавиатуры. Выбери «Ообычная установка» (Normal installation).</li>
+                <li><strong>Шаг 7: Разметка диска:</strong> Выбери пункт «Стереть диск и установить Ubuntu» (Erase disk and install Ubuntu) — это безопасно, так как стирается только виртуальный диск. Нажми «Установить сейчас» и подтверди запись изменений на диск.</li>
+                <li><strong>Шаг 8: Создание пользователя:</strong> Укажи свое имя, имя компьютера, логин и пароль.</li>
+                <li><strong>Шаг 9: Процесс копирования файлов:</strong> Дождись окончания копирования системных файлов и разворачивания пакетов.</li>
+                <li><strong>Шаг 10: Завершение и первый вход:</strong> После появления сообщения «Установка завершена» нажми «Перезагрузить». Введи пароль на экране входа.</li>
+            </ol>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; <a href="https://youtu.be/2l0RMGid6vo?si=FTQ5ZIK77gaFiUtH" target="_blank">NANO MACHINE, SON!!!!</a></p>
+    </footer>
+
+    <script>
+        function switchTab(tabId, el) {
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(section => section.classList.remove('active'));
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            if (el) {
+                el.classList.add('active');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
